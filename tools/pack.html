@@ -16,18 +16,42 @@
 @media print{.component{border:0;overflow:visible;margin:10pt 0;break-inside:auto}.component-head{background:#153747!important;color:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:6pt 9pt;break-after:avoid}.component-head button,.sub-area-head button,.plan-cats button,.pack-jump{display:none!important}.component-body{padding:3pt 0}.plan-block{padding:5pt 8pt;margin:5pt 0;break-inside:avoid}.plan-row{grid-template-columns:75pt 1fr}.component .material{background:white}.component-head small{color:white!important}.plan-print-category{display:inline!important}}
 @media screen{.plan-print-category{display:none!important}}
 .material.just-added{border:2px solid #388374;background:#f2faf6}.added-note{font-size:.85rem;color:#21665e;font-weight:650;margin-bottom:8px}.material:focus{outline:none}
+/* Weekly preparation is the primary view: the original plan and the chosen material share a strictly identified slot. */
+.week-block{background:white;border:1px solid #c9d6d5;border-radius:10px;overflow:hidden;margin:18px 0 24px}
+.week-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;background:#153747;color:white}
+.week-head h2{margin:0;font-size:1.13rem}.week-head small{color:#e1e9e9}
+.session-block{padding:18px 20px 20px}.session-block+.session-block{border-top:1px solid #c9d6d5}
+.session-head{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
+.session-head h3{margin:0;font-size:1.13rem}.session-head .bar{margin:0}
+.mosaic-in-session{padding:12px 14px;background:#edf4f1;border-left:3px solid #5b8679;border-radius:4px;margin:6px 0 13px}
+.mosaic-in-session strong{display:block;color:#315d52;font-size:.81rem;margin-bottom:4px}
+.mosaic-in-session .session-focus{font-size:.96rem;line-height:1.5;overflow-wrap:anywhere}
+.mosaic-in-session .area-line{font-size:.82rem;color:#48685f;margin-top:5px}
+.slot-materials-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 8px}
+.slot-materials-head h4{font-size:.92rem;color:#3e5863}
+.slot-empty{font-size:.9rem;color:var(--muted);margin:0}
+.slot-category{margin:14px 0 12px}.slot-category h4{font-size:.88rem;color:#375663;font-weight:650;margin-bottom:4px}
+.slot-category .material{background:#fcfdfc;margin:5px 0 8px;padding:14px 16px}
+.slot-category .material h4{color:var(--ink);font-size:1rem}
+.slot-materials .category-head{margin:8px 0 5px}
+.unassigned{border:1px solid #d5dfe0;border-radius:8px;background:#fafbf9;padding:14px 18px;margin:20px 0}
+.unassigned summary{cursor:pointer;font-size:1rem;font-weight:650;color:#385664}.unassigned .explain{margin:7px 0 12px;color:var(--muted);font-size:.87rem}
+.unscheduled .mosaic-in-session{background:#f1f3f2;border-left-color:#abb9b8}
+.unscheduled .session-focus{color:#52646d}
+@media(max-width:640px){.week-head{padding:10px 12px}.session-block{padding:13px 12px}.week-head h2{font-size:1.05rem}}
+@media print{.week-block{border:0;overflow:visible}.week-head{background:#153747!important;color:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-after:avoid}.session-block{padding:9pt 0}.mosaic-in-session{break-inside:avoid}.slot-materials-head{break-after:avoid}.unassigned{display:none!important}.session-head .bar{display:none!important}}
 </style></head>
 <body><main id="app">
 <a id="back-to-packs" class="back noprint" href="../workspace.html#learning-packs" hidden>‹ Learning Packs</a>
 <header><p class="brand">Gateway Live · Learning Pack</p><div class="title-row"><div><h1 id="pack-title">Learning Pack</h1><p id="pack-subtitle" class="subtitle"></p></div></div></header>
-<div class="toolbar noprint"><div class="bar" id="primary-actions"><button id="edit-pack" class="primary" hidden>Edit pack</button><button id="save-pack" class="primary" hidden>Save pack</button><button id="preview-pack" hidden>View pack</button><a id="use-pack" class="action" hidden>Create session</a><button id="add-material" hidden>+ Add material</button></div><div class="bar"><button id="save-html">Save HTML</button><button id="save-pdf">Save PDF</button></div></div>
+<div class="toolbar noprint"><div class="bar" id="primary-actions"><button id="edit-pack" class="primary" hidden>Edit pack</button><button id="save-pack" class="primary" hidden>Save pack</button><button id="preview-pack" hidden>View pack</button></div><div class="bar"><button id="save-html">Save HTML</button><button id="save-pdf">Save PDF</button></div></div>
 <p id="status" class="status" role="status">Ready to add materials.</p>
 <section id="pack-settings" class="card noprint" hidden><div class="meta-grid"><label>Pack title<input id="title-input" required placeholder="e.g. January 2027 — 1B2"></label><label>Level<select id="level"><option value="">Choose level</option><option value="B2">B2</option><option value="C1">C1</option></select></label><label id="cycle-label">Planning cycle<select id="cycle"></select></label></div><details class="minor"><summary>Pack number</summary><input id="number" type="number" min="1" max="999" aria-label="Pack number"></details></section>
-<details id="roadmap" class="card roadmap noprint" hidden><summary id="roadmap-title">Mosaic plan</summary><div id="roadmap-table" class="scroll"></div><p>Monthly roadmap from the Teaching Mosaic. This is planning, not prepared materials. The relevant planned areas appear below in the Gateway components.</p></details>
-<div class="materials-title"><h2>Preparation &amp; materials</h2><p id="pack-count" class="muted"></p></div><nav id="pack-jump" class="pack-jump noprint" aria-label="Jump to Gateway component"></nav><div id="materials"></div>
+
+<div class="materials-title"><h2>Weekly preparation</h2><p id="pack-count" class="muted"></p></div><nav id="pack-jump" class="pack-jump noprint" aria-label="Jump to week"></nav><div id="materials"></div>
 <footer class="footer">Gloria Hidalgo-Machirant (EOI) · with the assistance of ChatGPT</footer>
 </main>
-<dialog id="material-dialog" class="dialog"><div id="material-form" role="group" aria-labelledby="dialog-title"><h2 id="dialog-title">Add material</h2><div class="fields"><div class="twocol"><label>Area<select id="material-category" required></select></label><label>Material type<select id="material-type" required><option value="text">Text / exercise</option><option value="link">Link</option><option value="image">Image</option><option value="file">File</option></select></label></div><label>Title<input id="material-title" placeholder="Name of the resource"></label><label id="text-field">Text / exercise<textarea id="material-text"></textarea></label><label id="link-field" hidden>Link<input id="material-url" type="url" placeholder="https://…"></label><div id="file-field" hidden><label>Choose attachment<input id="material-file" type="file"></label><p class="attachment" id="file-name"></p><p class="hint">Files larger than 20 MB: add a link instead.</p></div><details class="minor"><summary>Inventory label (optional)</summary><label>Content to record for the group<input id="material-inventory"></label></details><p id="material-error" class="error" role="alert" hidden></p></div><div class="bar"><button id="cancel-material" type="button">Cancel</button><button id="apply-material" type="button" class="primary">Add to pack</button></div></div></dialog>
+<dialog id="material-dialog" class="dialog"><div id="material-form" role="group" aria-labelledby="dialog-title"><h2 id="dialog-title">Add material</h2><div class="fields"><label>Week and session<select id="material-slot" required></select></label><div class="twocol"><label>Area<select id="material-category" required></select></label><label>Material type<select id="material-type" required><option value="text">Text / exercise</option><option value="link">Link</option><option value="image">Image</option><option value="file">File</option></select></label></div><label>Title<input id="material-title" placeholder="Name of the resource"></label><label id="text-field">Text / exercise<textarea id="material-text"></textarea></label><label id="link-field" hidden>Link<input id="material-url" type="url" placeholder="https://…"></label><div id="file-field" hidden><label>Choose attachment<input id="material-file" type="file"></label><p class="attachment" id="file-name"></p><p class="hint">Files larger than 20 MB: add a link instead.</p></div><details class="minor"><summary>Inventory label (optional)</summary><label>Content to record for the group<input id="material-inventory"></label></details><p id="material-error" class="error" role="alert" hidden></p></div><div class="bar"><button id="cancel-material" type="button">Cancel</button><button id="apply-material" type="button" class="primary">Add to pack</button></div></div></dialog>
 <script type="application/json" id="pack-data">{"level":"","number":1,"sections":{}}</script>
 <script type="application/json" id="pack-meta">{"title":"","cycle":null}</script>
 <script>
@@ -56,156 +80,129 @@ function renderItem(item){let a=E('article',null,'material');if(item.title)a.app
  return a;
 }
 
-const componentDefs=[
- {id:'spark',title:'The Spark',groups:[0]},
- {id:'lab',title:'The Lab',groups:[1,2]},
- {id:'flashcard',title:"Today's Flashcard",groups:[3]},
- {id:'wheel',title:'The Wheel',groups:[4]},
- {id:'run',title:'Run-through',groups:[5]},
- {id:'closing',title:'Closing Brief',groups:[6]}
-];
-const groupIndex=Object.fromEntries(categories.flatMap(([,a],g)=>a.map(([k])=>[k,g])));
-const groupKeys=g=>categories[g][1];
+// A pack keeps its established area-based records; slot 0–7 assigns an individual
+// material to Week 1–4 / Session 1–2. Older records with no slot stay unassigned.
 function roadmapData(){
  const n=Number(meta.cycle),t=Math.floor((n-1)/3),m=(n-1)%3,road=course?.work.mosaic?.terms?.[t];
  if(road&&m>=0&&m<3)return {label:road.packs?.[m],focus:road.focus?.[m]||[],checks:road.checks?.[m]||{}};
  return meta.roadmapSnapshot||null;
 }
-function sessionLabel(i){return 'Week '+(Math.floor(i/2)+1)+' · S'+(i%2+1)}
-// Explicit Mosaic ticks are the source of planned categories. Explicit homework
-// labels in free text are also preserved, separately from the checked categories.
-function plannedGroups(){
- const road=roadmapData(),out=categories.map(()=>[]);
- if(!road)return out;
- for(let i=0;i<8;i++){
-  const raw=String(road.focus?.[i]||'').trim();
-  const parts=raw.split('|').map(v=>v.trim()).filter(Boolean);
-  const main=parts.filter(v=>!/^HW(?:\s+rota)?\s*:/i.test(v)&&!/^Closing Brief\s*:/i.test(v)).join(' | ');
-  const hw=parts.filter(v=>/^HW(?:\s+rota)?\s*:/i.test(v));
-  const closing=parts.filter(v=>/^Closing Brief\s*:/i.test(v));
-  const ticked=Object.keys(road.checks||{}).filter(k=>k in groupIndex&&road.checks[k]?.[i]);
-  const checkedGroups=new Set(ticked.map(k=>groupIndex[k]));
-  let focusGroups=[];
-  if(/^(?:Optional\s*[—–-]\s*)?Lab\s*[·:—–-]/i.test(main))focusGroups=[1,2].filter(g=>checkedGroups.has(g));
-  else if(/^(?:Optional\s*[—–-]\s*)?Wheel\s*[·:—–-]/i.test(main))focusGroups=[4];
-  else if(/^(?:Optional\s*[—–-]\s*)?Run-through\s*[·:—–-]/i.test(main))focusGroups=[5];
-  else if(/^(?:The )?Spark\b/i.test(main))focusGroups=[0];
-  else if(/^Today.s Flashcard|^Flashcard\b/i.test(main))focusGroups=[3];
-  else if(/^Closing Brief\b/i.test(main))focusGroups=[6];
-  else focusGroups=[...checkedGroups].filter(g=>g!==3&&g!==6);
-  if(!focusGroups.length&&checkedGroups.size===1&&checkedGroups.has(3)&&/^Flashcard/i.test(main))focusGroups=[3];
-  const homeworkCats=new Set();
-  for(const h of hw){
-   if(/writing booster/i.test(h))homeworkCats.add('writing-boosters');
-   if(/writing craft/i.test(h))homeworkCats.add('writing-craft');
-   if(/full writing task|writing genre/i.test(h))homeworkCats.add('writing-assignments');
-   if(/mediation/i.test(h))homeworkCats.add('mediation');
-  }
-  for(let g=0;g<categories.length;g++){
-   const cats=ticked.filter(k=>groupIndex[k]===g),homeCats=[...homeworkCats].filter(k=>groupIndex[k]===g);
-   const detail=focusGroups.includes(g)?main:'';
-   const homework=(g===2&&homeCats.length)||g===6?hw:[];
-   const brief=g===6?closing:[];
-   if(!cats.length&&!homeCats.length&&!detail&&!homework.length&&!brief.length)continue;
-   out[g].push({i,cats,homeCats,detail,homework,brief});
-  }
- }
- return out;
+function slotOf(item){return Number.isInteger(item?.slot)&&item.slot>=0&&item.slot<8?item.slot:null}
+function slotLabel(i){return 'Week '+(Math.floor(i/2)+1)+' · Session '+(i%2+1)}
+function weekDate(w){
+ const n=Number(meta.cycle),academic=String(course?.work.config.year||meta.academicYear||'');
+ const match=academic.match(/(20\d{2})/);if(!match||!Number.isInteger(n)||n<1||n>9)return '';
+ const y=Number(match[1])+(n>=4?1:0),month=n>=4?n-4:n+8;
+ const d=new Date(Date.UTC(y,month,1));d.setUTCDate(1+(8-d.getUTCDay())%7+w*7);
+ return new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}).format(d);
 }
-function addControl(title,cat){return button(title,()=>openMaterial(cat),'noprint')}
-function renderPlan(root,g,rows){
- if(!rows.length)return;
- const block=E('section',null,'plan-block');
- block.append(E('h4','From the Mosaic · planned, not prepared'));
- for(const r of rows){
-  const row=E('div',null,'plan-row'),content=E('div');
-  row.append(E('div',sessionLabel(r.i),'plan-when'),content);
-  if(r.detail)content.append(E('div',r.detail,'plan-focus'));
-  if(r.brief.length)content.append(E('div',r.brief.join(' | '),'plan-focus'));
-  for(const h of r.homework)content.append(E('div',h,'plan-hw'));
-  const cs=[...new Set([...r.cats,...r.homeCats])];
-  if(cs.length){
-   const cats=E('div',null,'plan-cats');
-   for(const k of cs){const b=addControl('+ '+labels[k],k);b.title='Add prepared material to '+labels[k];cats.append(b,E('span',labels[k]+(k===cs[cs.length-1]?'':' · '),'plan-print-category'))}
-   content.append(cats);
-  }
-  block.append(row);
+const knownKeys=categories.flatMap(([,a])=>a.map(([k])=>k));
+function allAreaKeys(){return [...new Set([...knownKeys,...Object.keys(state.sections)])]}
+function areaLabel(k){return labels[k]||({language:'Language Development',skills:'Skills Development'}[k])||k}
+function slotEntries(slot){return allAreaKeys().flatMap(k=>(state.sections[k]||[]).flatMap((item,index)=>nonempty(item)&&slotOf(item)===slot?[{cat:k,item,index}]:[]))}
+function slotCount(slot){return slotEntries(slot).length}
+function slotLink(i){return 'session.html?pack='+encodeURIComponent(id)+'&slot='+i}
+function addControl(label,cat,slot){return button(label,()=>openMaterial(cat,null,null,slot),'noprint')}
+function plannedAreas(road,i){return Object.keys(road?.checks||{}).filter(k=>labels[k]&&road.checks[k]?.[i]).map(k=>labels[k])}
+function renderSlotContents(root,slot){
+ const entries=slotEntries(slot);
+ for(const cat of allAreaKeys()){
+  const items=entries.filter(x=>x.cat===cat);if(!items.length)continue;
+  const section=E('section',null,'slot-category');
+  section.append(E('h4',areaLabel(cat)));
+  items.forEach(({item,index},position)=>{
+   const card=renderItem(item);card.id='material-'+cat+'-'+index;card.tabIndex=-1;
+   if(editing){
+    const a=E('div',null,'material-actions'),more=E('details'),summary=E('summary','More'),bar=E('div',null,'bar');
+    a.append(button('Edit / move',()=>openMaterial(cat,index,null,slot)));
+    if(slot!==null)a.append(button('Add below',()=>openMaterial(cat,null,index+1,slot)));
+    const up=button('Move up',()=>moveInSlot(cat,index,-1)),down=button('Move down',()=>moveInSlot(cat,index,1));
+    up.disabled=position===0;down.disabled=position===items.length-1;
+    bar.append(up,down,button('Remove',()=>{if(confirm('Remove this material from the pack?')){state.sections[cat].splice(index,1);markDirty();renderMaterials()}},'danger'));
+    more.append(summary,bar);a.append(more);card.append(a);
+   }
+   section.append(card);
+  });
+  root.append(section);
  }
- block.append(E('p','Use + to add material in a planned area. Materials remain separate from the roadmap.','plan-help noprint'));
- root.append(block);
 }
-function renderCategory(root,cat,name,showName){
- const entries=state.sections[cat]||[];if(!entries.some(nonempty))return;
- const c=E('div',null,'category'),head=E('div',null,'category-head');
- if(showName)head.append(E('h3',name));else if(editing)head.append(E('span'));
- if(editing)head.append(addControl('+ Add material',cat));
- if(head.children.length)c.append(head);
- entries.forEach((item,index)=>{
-  if(!nonempty(item))return;
-  const card=renderItem(item);card.id='material-'+cat+'-'+index;card.tabIndex=-1;
-  if(editing){
-   const a=E('div',null,'material-actions');
-   a.append(button('Edit',()=>openMaterial(cat,index)),button('Add below',()=>openMaterial(cat,null,index+1)));
-   const more=E('details'),summary=E('summary','More'),bar=E('div',null,'bar');
-   const up=button('Move up',()=>move(cat,index,-1)),down=button('Move down',()=>move(cat,index,1));up.disabled=index===0;down.disabled=index===entries.length-1;
-   bar.append(up,down,button('Remove',()=>{if(confirm('Remove this material from the pack?')){entries.splice(index,1);markDirty();renderMaterials()}},'danger'));more.append(summary,bar);a.append(more);card.append(a)
-  }
-  c.append(card);
- });
- root.append(c);
+function moveInSlot(cat,index,offset){
+ const arr=state.sections[cat],slot=slotOf(arr[index]),peers=arr.map((x,i)=>slotOf(x)===slot&&nonempty(x)?i:-1).filter(i=>i>=0);
+ const target=peers[peers.indexOf(index)+offset];if(target===undefined)return;
+ [arr[index],arr[target]]=[arr[target],arr[index]];markDirty();renderMaterials()
+}
+function renderSession(slots,i,road){
+ const focus=String(road?.focus?.[i]||'').trim(),areas=plannedAreas(road,i),n=slotCount(i);
+ const inactive=!areas.length&&/no ordinary teaching|no ordinary session|no ordinary teaching planned|Fallas interruption|Easter holidays|written exams|oral exams/i.test(focus);
+ const section=E('section',null,'session-block'+(inactive?' unscheduled':''));section.id='session-'+i;
+ const head=E('div',null,'session-head'),actions=E('div',null,'bar noprint');
+ head.append(E('h3','Session '+(i%2+1)));
+ if(!inactive||editing||n){
+  if(course&&id&&!editing&&!dirty){const a=E('a','Create session','action');a.href=slotLink(i);actions.append(a)}
+  actions.append(addControl('+ Add material',null,i));
+ }
+ head.append(actions);section.append(head);
+ const plan=E('div',null,'mosaic-in-session');
+ plan.append(E('strong','Mosaic plan'),E('div',focus||(areas.length?'Planned areas below.':'No session focus recorded.'),'session-focus'));
+ if(areas.length)plan.append(E('div','Areas: '+areas.join(' · '),'area-line'));
+ section.append(plan);
+ if(!inactive||n||editing){
+  const body=E('div',null,'slot-materials'),mh=E('div',null,'slot-materials-head');
+  mh.append(E('h4',n?'Materials ('+n+')':'Materials'));body.append(mh);
+  if(!n)body.append(E('p','No materials selected.','slot-empty'));
+  renderSlotContents(body,i);section.append(body)
+ }
+ slots.append(section)
 }
 function renderMaterials(){
- const root=$('materials'),jump=$('pack-jump'),plans=plannedGroups();root.replaceChildren();jump.replaceChildren();
- const total=count();$('pack-count').textContent=total+' prepared material'+(total===1?'':'s');
- for(const comp of componentDefs){
-  const j=E('a',comp.title);j.href='#component-'+comp.id;jump.append(j);
-  const section=E('section',null,'component');section.id='component-'+comp.id;
-  const head=E('header',null,'component-head'),actions=E('div',null,'bar');
-  const keys=comp.groups.flatMap(groupKeys),num=keys.reduce((a,[k])=>a+(state.sections[k]||[]).filter(nonempty).length,0);
-  head.append(E('h2',comp.title));actions.append(E('small',num+' prepared'));
-  if(comp.groups.length===1)actions.append(addControl('+ Add material',keys[0][0]));
-  head.append(actions);section.append(head);
-  const body=E('div',null,'component-body');
-  for(const g of comp.groups){
-   const sub=E('div',null,comp.groups.length>1?'sub-area':'');
-   if(comp.groups.length>1){
-    const sh=E('div',null,'sub-area-head');
-    sh.append(E('h3',g===1?'Language Development':'Skills Development'),addControl('+ Add material',groupKeys(g)[0][0]));sub.append(sh);
-   }
-   const actual=groupKeys(g).filter(([k])=>state.sections[k]?.some(nonempty));
-   if(!actual.length)sub.append(E('p','No prepared materials yet.','muted-slot'));
-   for(const [k,name] of actual)renderCategory(sub,k,name,groupKeys(g).length>1);
-   renderPlan(sub,g,plans[g]);
-   body.append(sub);
-  }
-  section.append(body);root.append(section);
+ const root=$('materials'),jump=$('pack-jump'),road=roadmapData();
+ const wasOpen=$('unassigned-materials')?.open||false;
+ root.replaceChildren();jump.replaceChildren();
+ const loose=slotCount(null),total=count(),assigned=total-loose;
+ $('pack-count').textContent=assigned+' assigned material'+(assigned===1?'':'s')+(loose?' · '+loose+' unassigned':'');
+ for(let w=0;w<4;w++){
+  const j=E('a','Week '+(w+1));j.href='#week-'+(w+1);jump.append(j);
+  const week=E('section',null,'week-block');week.id='week-'+(w+1);
+  const head=E('header',null,'week-head');head.append(E('h2','Week '+(w+1)));
+  const date=weekDate(w);if(date)head.append(E('small','Week beginning '+date));
+  week.append(head);renderSession(week,w*2,road);renderSession(week,w*2+1,road);root.append(week);
  }
- const unknown=Object.keys(state.sections).filter(k=>!(k in groupIndex)&&state.sections[k]?.some(nonempty));
- if(unknown.length){const other=E('section',null,'component');const h=E('header',null,'component-head');h.append(E('h2','Other materials'));other.append(h);const b=E('div',null,'component-body');for(const k of unknown)renderCategory(b,k,k,true);other.append(b);root.append(other)}
+ if(loose){
+  const section=E('details',null,'unassigned');section.id='unassigned-materials';section.open=wasOpen;
+  section.append(E('summary','Unassigned materials ('+loose+')'));
+  section.append(E('p','Material from the older pack layout. It is not allocated to any week or session. In Edit pack, you can move a resource to the intended session or remove it.','explain'));
+  renderSlotContents(section,null);root.append(section);
+ }
 }
-function move(cat,i,offset){const arr=state.sections[cat],n=i+offset;if(n<0||n>=arr.length)return;[arr[i],arr[n]]=[arr[n],arr[i]];markDirty();renderMaterials()}
 function fillCycle(){const select=$('cycle');select.replaceChildren();const termNames=['October','November','December','January','February','March','April','May','June'];for(let i=1;i<=9;i++){let t=Math.floor((i-1)/3),m=(i-1)%3;const actual=course?.work.mosaic?.terms?.[t]?.packs?.[m];const name=actual&&!/^Pack \d+$/i.test(actual)?actual:termNames[i-1];const opt=E('option',name+' · Cycle '+i);opt.value=String(i);select.append(opt)}select.value=String(meta.cycle||4)}
-function renderRoadmap(){const box=$('roadmap'),road=roadmapData(),focus=road?.focus||[],checks=road?.checks||{};if(!focus.some(Boolean)&&!Object.values(checks).some(a=>a.some(Boolean))){box.hidden=true;return}box.hidden=false;$('roadmap-title').textContent=(road.label||'Monthly roadmap')+' — Mosaic plan';let table=E('table'),h=E('thead'),r=E('tr');for(const text of ['Week','Session 1','Session 2']){const th=E('th',text);th.scope='col';r.append(th)}h.append(r);table.append(h);const b=E('tbody');for(let i=0;i<4;i++){const tr=E('tr');tr.append(E('td','Week '+(i+1)));for(const j of [2*i,2*i+1]){const td=E('td',focus[j]||'—');const planned=Object.keys(checks).filter(k=>labels[k]&&checks[k]?.[j]);if(planned.length)td.append(E('div',planned.map(k=>labels[k]).join(' · '),'plan-help'));tr.append(td)}b.append(tr)}table.append(b);$('roadmap-table').replaceChildren(table)}
-function render(){normalise();$('pack-title').textContent=title();document.title=title()+' · Gateway';$('pack-subtitle').textContent=[state.level,meta.cycle?'Cycle '+meta.cycle:null].filter(Boolean).join(' · ');$('pack-settings').hidden=!editing;$('edit-pack').hidden=editing;$('save-pack').hidden=!course||(!editing&&!dirty&&!!id);$('preview-pack').hidden=!editing;$('add-material').hidden=!editing;$('back-to-packs').hidden=!course;$('cycle-label').hidden=!course;$('use-pack').hidden=editing||!course||!id;if(course&&id)$('use-pack').href='session.html?pack='+encodeURIComponent(id);$('title-input').value=meta.title||title();$('level').value=state.level;$('number').value=state.number;fillCycle();renderRoadmap();renderMaterials()}
+function render(){normalise();$('pack-title').textContent=title();document.title=title()+' · Gateway';$('pack-subtitle').textContent=[state.level,meta.cycle?'Cycle '+meta.cycle:null].filter(Boolean).join(' · ');$('pack-settings').hidden=!editing;$('edit-pack').hidden=editing;$('save-pack').hidden=!course||(!editing&&!dirty&&!!id);$('preview-pack').hidden=!editing;$('back-to-packs').hidden=!course;$('cycle-label').hidden=!course;$('title-input').value=meta.title||title();$('level').value=state.level;$('number').value=state.number;fillCycle();renderMaterials()}
 function setMode(edit){editing=edit;render();if(course&&id)history.replaceState(null,'','?id='+encodeURIComponent(id)+(edit?'&mode=edit':''));window.scrollTo(0,0)}
 function fillCategories(){const sel=$('material-category');sel.replaceChildren();const blank=E('option','Choose a Gateway area…');blank.value='';blank.disabled=true;sel.append(blank);for(const [group,arr] of categories){const optgroup=E('optgroup');optgroup.label=group;for(const [id,title] of arr){const o=E('option',title);o.value=id;optgroup.append(o)}sel.append(optgroup)}for(const cat of Object.keys(state.sections).filter(k=>!(k in labels))){const o=E('option',cat);o.value=cat;sel.append(o)}}
 function showType(){const t=$('material-type').value;$('text-field').hidden=t!=='text';$('link-field').hidden=t!=='link';$('file-field').hidden=!['image','file'].includes(t);$('material-url').disabled=t!=='link';$('material-file').accept=t==='image'?'image/png,image/jpeg,image/gif,image/webp,image/bmp,image/avif':''}
-function openMaterial(cat,index,insertAt){if(!editing)setMode(true);fillCategories();const prev=index!=null?state.sections[cat]?.[index]:null;modal={cat,index,insertAt,item:jsonCopy(prev||{type:'text',title:'',text:'',url:'',data:'',name:'',inventory:''})};$('dialog-title').textContent=prev?'Edit material':'Add material';$('apply-material').textContent=prev?'Apply changes':'Add to pack';$('apply-material').disabled=false;$('material-category').value=cat||'';$('material-category').disabled=!!prev;$('material-type').value=modal.item.type||'text';$('material-title').value=modal.item.title||'';$('material-text').value=modal.item.text||'';$('material-url').value=modal.item.url||'';$('material-inventory').value=modal.item.inventory||'';$('material-file').value='';$('file-name').textContent=modal.item.name||'';$('material-error').hidden=true;showType();$('material-dialog').showModal();(cat?$('material-title'):$('material-category')).focus()}
+function fillSlots(value,allowUnassigned){
+ const sel=$('material-slot');sel.replaceChildren();
+ if(allowUnassigned){const o=E('option','Unassigned — no session');o.value='';sel.append(o)}
+ else{const o=E('option','Choose a week and session');o.value='';o.disabled=true;sel.append(o)}
+ for(let i=0;i<8;i++){const o=E('option',slotLabel(i));o.value=String(i);sel.append(o)}
+ sel.value=value===null||value===undefined?'':String(value)
+}
+function openMaterial(cat,index,insertAt,slot){if(!editing)setMode(true);fillCategories();const prev=index!=null?state.sections[cat]?.[index]:null;modal={cat,index,insertAt,item:jsonCopy(prev||{type:'text',title:'',text:'',url:'',data:'',name:'',inventory:''})};fillSlots(prev?slotOf(prev):slot,!!prev);$('material-category').disabled=false;$('dialog-title').textContent=prev?'Edit or move material':'Add material';$('apply-material').textContent=prev?'Apply changes':'Add to pack';$('apply-material').disabled=false;$('material-category').value=cat||'';$('material-category').disabled=!!prev;$('material-type').value=modal.item.type||'text';$('material-title').value=modal.item.title||'';$('material-text').value=modal.item.text||'';$('material-url').value=modal.item.url||'';$('material-inventory').value=modal.item.inventory||'';$('material-file').value='';$('file-name').textContent=modal.item.name||'';$('material-error').hidden=true;showType();$('material-dialog').showModal();(cat?$('material-title'):$('material-category')).focus()}
 function error(s){$('material-error').textContent=s;$('material-error').hidden=false;$('material-error').scrollIntoView?.({block:'nearest'});}
 $('material-type').onchange=()=>{showType();$('material-file').value='';$('file-name').textContent=modal?.item.type===$('material-type').value?modal.item.name||'':''};$('cancel-material').onclick=()=>$('material-dialog').close();
 function readFile(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Could not read the file.'));r.readAsDataURL(f)})}
-async function applyMaterial(){if(!modal||pending)return;$('material-error').hidden=true;const cat=$('material-category').value,type=$('material-type').value;if(!cat){error('Choose a Gateway area first.');$('material-category').focus();return}if(!['text','link','image','file'].includes(type)){error('Choose a material type.');return}const old=modal.item,item={...old,type,title:$('material-title').value.trim(),inventory:$('material-inventory').value.trim(),text:type==='text'?$('material-text').value:'',url:type==='link'?$('material-url').value.trim():'',data:old.type===type&&['image','file'].includes(type)?old.data||'':'',name:old.type===type&&['image','file'].includes(type)?old.name||'':''};
+async function applyMaterial(){if(!modal||pending)return;$('material-error').hidden=true;const cat=$('material-category').value,type=$('material-type').value;if(!cat){error('Choose a Gateway area first.');$('material-category').focus();return}if(!['text','link','image','file'].includes(type)){error('Choose a material type.');return}const rawSlot=$('material-slot').value,slot=rawSlot===''?null:Number(rawSlot);if(slot===null&&modal.index==null){error('Choose a week and session.');$('material-slot').focus();return}if(slot!==null&&(!Number.isInteger(slot)||slot<0||slot>7)){error('Choose a valid week and session.');return}const old=modal.item,item={...old,type,title:$('material-title').value.trim(),inventory:$('material-inventory').value.trim(),text:type==='text'?$('material-text').value:'',url:type==='link'?$('material-url').value.trim():'',data:old.type===type&&['image','file'].includes(type)?old.data||'':'',name:old.type===type&&['image','file'].includes(type)?old.name||'':''};
  if(type==='text'&&!item.text.trim()){error('Enter the text or exercise.');return}if(type==='link'&&!validURL(item.url)){error('Enter a valid complete link.');return}if(['image','file'].includes(type)){const f=$('material-file').files?.[0];if(f){if(f.size>20*1024*1024){error('Use a link for attachments larger than 20 MB.');return}if(type==='image'&&!/^image\/(png|jpeg|gif|webp|bmp|avif)$/i.test(f.type)){error('Choose a supported image file.');return}pending=true;$('apply-material').disabled=true;try{item.data=await readFile(f);item.name=f.name}catch(err){error(err.message);return}finally{pending=false;$('apply-material').disabled=false}}if(!item.data){error('Choose a file.');return}}
  if(!item.title&&type==='text')item.title=item.text.trim().split('\n')[0].slice(0,75);if(!item.title&&type==='link')item.title=item.url;if(!item.title&&item.name)item.title=item.name;
- if(!Array.isArray(state.sections[cat]))state.sections[cat]=[];let arr=state.sections[cat],index=modal.index!=null?modal.index:modal.insertAt!=null?modal.insertAt:arr.length;const editingItem=modal.index!=null;if(editingItem)arr[index]=item;else arr.splice(index,0,item);markDirty();$('material-dialog').close();modal=null;renderMaterials();setStatus((editingItem?'Updated in ':'Added to ')+(labels[cat]||cat)+'. '+(course?'Click Save pack to keep it.':'Click Save HTML to keep it.'));const card=$('material-'+cat+'-'+index);if(card){card.classList.add('just-added');card.prepend(E('p',editingItem?'Material updated':'Material added','added-note noprint'));card.scrollIntoView?.({block:'center',behavior:'smooth'});card.focus?.({preventScroll:true});}};
+ if(slot===null)delete item.slot;else item.slot=slot;
+ if(!Array.isArray(state.sections[cat]))state.sections[cat]=[];let arr=state.sections[cat],index=modal.index!=null?modal.index:modal.insertAt!=null?modal.insertAt:arr.length;const editingItem=modal.index!=null;if(editingItem)arr[index]=item;else arr.splice(index,0,item);markDirty();$('material-dialog').close();modal=null;renderMaterials();setStatus((editingItem?'Updated in ':'Added to ')+(slot===null?'Unassigned materials':slotLabel(slot))+' · '+areaLabel(cat)+'. '+(course?'Click Save pack to keep it.':'Click Save HTML to keep it.'));const card=$('material-'+cat+'-'+index);if(card){card.classList.add('just-added');card.prepend(E('p',editingItem?'Material updated':'Material added','added-note noprint'));card.scrollIntoView?.({block:'center',behavior:'smooth'});card.focus?.({preventScroll:true});}};
  $('apply-material').onclick=async()=>{try{await applyMaterial()}catch(err){console.error(err);error('Could not add this material. Your entries have been kept; please try again.')}};
 $('material-dialog').addEventListener('cancel',e=>{if(pending)e.preventDefault()});
-$('title-input').oninput=()=>{meta.title=$('title-input').value;$('pack-title').textContent=title();document.title=title()+' · Gateway';markDirty()};$('level').onchange=()=>{state.level=$('level').value;markDirty();$('pack-subtitle').textContent=[state.level,meta.cycle?'Cycle '+meta.cycle:null].filter(Boolean).join(' · ')};$('number').onchange=()=>{state.number=stableNumber($('number').value);$('number').value=state.number;markDirty()};$('cycle').onchange=()=>{meta.cycle=Number($('cycle').value);markDirty();renderRoadmap();renderMaterials();$('pack-subtitle').textContent=[state.level,'Cycle '+meta.cycle].filter(Boolean).join(' · ')};
-$('edit-pack').onclick=()=>setMode(true);$('preview-pack').onclick=()=>setMode(false);$('add-material').onclick=()=>openMaterial();
+$('title-input').oninput=()=>{meta.title=$('title-input').value;$('pack-title').textContent=title();document.title=title()+' · Gateway';markDirty()};$('level').onchange=()=>{state.level=$('level').value;markDirty();$('pack-subtitle').textContent=[state.level,meta.cycle?'Cycle '+meta.cycle:null].filter(Boolean).join(' · ')};$('number').onchange=()=>{state.number=stableNumber($('number').value);$('number').value=state.number;markDirty()};$('cycle').onchange=()=>{meta.cycle=Number($('cycle').value);markDirty();renderMaterials();$('pack-subtitle').textContent=[state.level,'Cycle '+meta.cycle].filter(Boolean).join(' · ')};
+$('edit-pack').onclick=()=>setMode(true);$('preview-pack').onclick=()=>setMode(false);
 function validate(){if(pending){alert('Wait for the attachment to finish loading.');return false}if(!state.level){alert('Choose a level.');setMode(true);return false}if(!title().trim()){alert('Enter a pack title.');setMode(true);return false}return true}
 $('save-pack').onclick=async()=>{if(!course||saving||!validate())return;saving=true;$('save-pack').disabled=true;try{meta.title=title();id=id||course.uid();for(const [cat,items] of Object.entries(state.sections))for(const item of items)if(nonempty(item)&&!item.activityRef&&course.packActivityKey)item.activityRef=course.packActivityKey(cat,item);const payload={id,title:meta.title,cycle:Number(meta.cycle)||course.work.config.initialCycle||4,pack:course.clone(state)};await course.mutate(c=>{let i=c.packs.findIndex(p=>p.id===id);if(i<0)c.packs.push(payload);else c.packs[i]={...c.packs[i],...payload}});dirty=false;setMode(false);setStatus('Saved.');}catch(err){console.error(err);setStatus('Could not save this pack. Keep the page open and save an HTML backup.')}finally{saving=false;$('save-pack').disabled=false}};
 function serialise(x){return JSON.stringify(x).replace(/</g,'\\u003c')}
-$('save-html').onclick=()=>{if(!validate())return;const copy=document.documentElement.cloneNode(true);copy.querySelectorAll('[data-course-added]').forEach(x=>x.remove());copy.querySelector('#pack-data').textContent=serialise(state);const snapshot=roadmapData();copy.querySelector('#pack-meta').textContent=serialise({title:title(),cycle:meta.cycle,roadmapSnapshot:snapshot});for(const key of ['materials','pack-jump','roadmap-table','material-category','cycle'])copy.querySelector('#'+key).replaceChildren();copy.querySelector('#roadmap').hidden=true;copy.querySelector('#back-to-packs').hidden=true;copy.querySelector('#status').textContent='';copy.querySelector('#material-dialog').removeAttribute('open');const blob=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=E('a');a.href=url;a.download=title().replace(/[\\/:*?"<>|]+/g,'-')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);if(!course)dirty=false;setStatus(course&&dirty?'HTML saved. Unsaved changes in the course pack.':'HTML saved.')};
+$('save-html').onclick=()=>{if(!validate())return;const copy=document.documentElement.cloneNode(true);copy.querySelectorAll('[data-course-added]').forEach(x=>x.remove());copy.querySelector('#pack-data').textContent=serialise(state);const snapshot=roadmapData();copy.querySelector('#pack-meta').textContent=serialise({title:title(),cycle:meta.cycle,academicYear:course?.work.config.year||meta.academicYear||'',roadmapSnapshot:snapshot});for(const key of ['materials','pack-jump','material-category','material-slot','cycle'])copy.querySelector('#'+key).replaceChildren();copy.querySelector('#back-to-packs').hidden=true;copy.querySelector('#status').textContent='';copy.querySelector('#material-dialog').removeAttribute('open');const blob=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=E('a');a.href=url;a.download=title().replace(/[\\/:*?"<>|]+/g,'-')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);if(!course)dirty=false;setStatus(course&&dirty?'HTML saved. Unsaved changes in the course pack.':'HTML saved.')};
 $('save-pdf').onclick=async()=>{if(pending)return;await Promise.all([...$('materials').querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));window.print()};
 window.addEventListener('beforeunload',e=>{if(dirty||pending){e.preventDefault();e.returnValue=''}});
 (async()=>{if(window.GC?.data){course=window.GC;await course.ready;const want=q.get('id');const found=course.work.packs.find(p=>p.id===want);if(want&&!found){normalise();editing=false;render();setStatus('This pack was not found in this browser’s working course. Return to Learning Packs.');$('edit-pack').hidden=true;return}if(found){id=found.id;state=course.clone(found.pack);meta={title:found.title,cycle:found.cycle};editing=q.get('mode')==='edit'}else{state.level=course.work.config.band;state.number=Math.max(0,...course.work.packs.map(p=>Number(p.pack.number)||0))+1;const requested=Number(q.get('cycle')),cycle=Number.isInteger(requested)&&requested>=1&&requested<=9?requested:course.work.config.initialCycle||4;const road=course.work.mosaic?.terms?.[Math.floor((cycle-1)/3)]?.packs?.[(cycle-1)%3];meta={title:requested&&road?road+' — '+course.work.config.course:'Learning Pack '+String(state.number).padStart(2,'0'),cycle};editing=true}}else{normalise();if(!state.level&&['B2','C1'].includes(q.get('level')))state.level=q.get('level');if(q.has('number')&&!meta.title)state.number=stableNumber(q.get('number'));editing=!meta.title&&!count()}normalise();render()})();

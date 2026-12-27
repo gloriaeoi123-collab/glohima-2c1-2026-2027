@@ -3,9 +3,31 @@ const panel=E('section',null,'course-connection');panel.dataset.courseAdded='';c
 const payload={...(old||{}),id,group:group.value,cycle:Number(cycle.value),status:old?.status||'draft',taught:false,taughtKeys:[],lesson};await C.mutate(x=>{let i=x.sessions.findIndex(s=>s.id===id);if(i<0)x.sessions.push(payload);else x.sessions[i]=payload});dirty=false;msg.textContent='Saved to working course as '+payload.status+'. Publication remains under your control in the Workspace.';history.replaceState(null,'','?id='+encodeURIComponent(id));},'primary'),C.link('Teacher Workspace','../workspace.html'));
 panel.append(title,E('p','Choose activities from a Learning Pack or create a session directly. Imported activities are independent copies.'),controls,msg);
 const detail=E('details');detail.open=true;detail.append(E('summary','Select materials from Learning Packs'));
-const packSelect=C.select([['','Choose Learning Pack'],...C.work.packs.map(p=>[p.id,p.title])],selectedPack),choices=E('div',null,'choices');function makeChoices(){choices.replaceChildren();let p=C.work.packs.find(p=>p.id===packSelect.value);if(!p){choices.textContent='No pack selected.';return;}for(let [k,label] of Object.entries(C.cats)){let all=(p.pack.sections[k]||[]).filter(e=>e.title||e.text||e.url||e.data);if(!all.length)continue;choices.append(E('strong',label));for(let item of all){let l=E('label',null,'item-choice'),ch=E('input');ch.type='checkbox';ch._item=item;ch._cat=k;let text=E('span',item.title||item.name||item.text?.slice(0,100)||item.url||'Untitled material');l.append(ch,text);choices.append(l)}}}
-packSelect.onchange=makeChoices;
-const add=B('Add selected materials to session',()=>{let selected=[...choices.querySelectorAll('input:checked')];if(!selected.length){alert('Select at least one material.');return}let pack=C.work.packs.find(p=>p.id===packSelect.value);for(let c of selected){const i=c._item,cat=c._cat,k=C.sections[cat]||'lab',e=blankEntry();e.title=i.title||i.name||C.cats[cat];e.category=cat;e.activityRef=C.packActivityKey(cat,i);e.inventory=i.inventory||((cat==='vocabulary'||cat==='flashcard')&&i.type==='text'&&i.text?.length<=300?i.text:i.title)||'';if(i.type==='text')e.notes=i.text||'';else if(i.type==='link'){e.url=i.url||'';e.label=i.title||'Open resource'}else if(i.type==='image'&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(i.data||''))e.images.push(i.data);else if(i.data){const b=i.data.split(',')[1];if(b)e.attachments.push({name:i.name||'Attachment',data:'data:application/octet-stream;base64,'+b})}data.sections[k]=data.sections[k].filter(hasContent);data.sections[k].push(e);c.checked=false}cycle.value=String(pack.cycle);changed();render();msg.textContent=selected.length+' material(s) added. Review and adapt the session before saving.'},'primary');detail.append(C.label('Learning Pack',packSelect),choices,add);panel.append(detail);document.querySelector('main')?.prepend(panel);
+const packSelect=C.select([['','Choose Learning Pack'],...C.work.packs.map(p=>[p.id,p.title])],selectedPack);
+const slotSelect=C.select([['','Choose week and session'],...Array.from({length:8},(_,i)=>[String(i),'Week '+(Math.floor(i/2)+1)+' · Session '+(i%2+1)]),['unassigned','Unassigned materials (review)']],q.get('slot')||'');
+const choices=E('div',null,'choices');
+const itemSlot=i=>Number.isInteger(i?.slot)&&i.slot>=0&&i.slot<8?String(i.slot):'unassigned';
+function makeChoices(){
+ choices.replaceChildren();const pack=C.work.packs.find(p=>p.id===packSelect.value);
+ slotSelect.disabled=!pack;
+ if(!pack){choices.textContent='No pack selected.';return}
+ const slot=slotSelect.value;if(!slot){choices.textContent='Choose the week and session to see its materials.';return}
+ if(slot!=='unassigned'){
+  const n=Number(pack.cycle),t=Math.floor((n-1)/3),m=(n-1)%3,focus=C.work.mosaic?.terms?.[t]?.focus?.[m]?.[Number(slot)];
+  if(focus)choices.append(E('p','Mosaic plan: '+focus,'small'));
+ }
+ let total=0;
+ const known=Object.keys(C.cats),keys=[...new Set([...known,...Object.keys(pack.pack.sections||{})])];
+ for(const k of keys){
+  const all=(pack.pack.sections[k]||[]).filter(e=>(e.title||e.text||e.url||e.data)&&itemSlot(e)===slot);
+  if(!all.length)continue;
+  choices.append(E('strong',C.cats[k]||k));
+  for(const item of all){total++;const l=E('label',null,'item-choice'),ch=E('input');ch.type='checkbox';ch._item=item;ch._cat=k;const title=E('span',item.title||item.name||item.text?.slice(0,100)||item.url||'Untitled material');l.append(ch,title);choices.append(l)}
+ }
+ if(!total)choices.append(E('p',slot==='unassigned'?'No unassigned materials.':'No materials selected for this session yet. You can still build a session directly.','small'));
+}
+packSelect.onchange=()=>{slotSelect.value='';makeChoices()};slotSelect.onchange=makeChoices;
+const add=B('Add selected materials to session',()=>{let selected=[...choices.querySelectorAll('input:checked')];if(!selected.length){alert('Select at least one material.');return}let pack=C.work.packs.find(p=>p.id===packSelect.value);for(let c of selected){const i=c._item,cat=c._cat,k=C.sections[cat]||'lab',e=blankEntry();e.title=i.title||i.name||C.cats[cat];e.category=cat;e.activityRef=C.packActivityKey(cat,i);e.inventory=i.inventory||((cat==='vocabulary'||cat==='flashcard')&&i.type==='text'&&i.text?.length<=300?i.text:i.title)||'';if(i.type==='text')e.notes=i.text||'';else if(i.type==='link'){e.url=i.url||'';e.label=i.title||'Open resource'}else if(i.type==='image'&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(i.data||''))e.images.push(i.data);else if(i.data){const b=i.data.split(',')[1];if(b)e.attachments.push({name:i.name||'Attachment',data:'data:application/octet-stream;base64,'+b})}data.sections[k]=data.sections[k].filter(hasContent);data.sections[k].push(e);c.checked=false}cycle.value=String(pack.cycle);changed();render();msg.textContent=selected.length+' material(s) added. Review and adapt the session before saving.'},'primary');detail.append(C.label('Learning Pack',packSelect),C.label('Week and session',slotSelect),choices,add);panel.append(detail);document.querySelector('main')?.prepend(panel);
 function applyGroup(){data.level=C.work.config.course+' · '+C.groups().find(g=>g.id===group.value).name;render()}group.onchange=applyGroup;if(!found||copyId)applyGroup();else render();makeChoices();
 // New and duplicate actions must not overwrite previously registered records.
 for(const key of ['new','duplicate']){const original=$(key).onclick;$(key).onclick=()=>{const before=data;original();if(data!==before){id=null;history.replaceState(null,'','?group='+encodeURIComponent(group.value));msg.textContent='New draft — save as a separate session.';applyGroup()}}}

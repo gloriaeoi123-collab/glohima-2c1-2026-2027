@@ -137,21 +137,19 @@ function renderSession(slots,i,road){
  const section=E('section',null,'session-block'+(inactive?' unscheduled':''));section.id='session-'+i;
  const head=E('div',null,'session-head'),actions=E('div',null,'bar noprint');
  head.append(E('h3','Session '+(i%2+1)));
- if(!inactive||editing||n){
-  if(course&&id&&!editing&&!dirty){const a=E('a','Create session','action');a.href=slotLink(i);actions.append(a)}
-  actions.append(addControl('+ Add material',null,i));
- }
+ // A Mosaic entry is advisory, never a restriction on preparation.
+ // All eight slots expose the same actions, even during holidays or assessments.
+ if(course&&id&&!editing&&!dirty){const a=E('a','Create session','action');a.href=slotLink(i);actions.append(a)}
+ actions.append(addControl('+ Add material',null,i));
  head.append(actions);section.append(head);
  const plan=E('div',null,'mosaic-in-session');
  plan.append(E('strong','Mosaic plan'),E('div',focus||(areas.length?'Planned areas below.':'No session focus recorded.'),'session-focus'));
  if(areas.length)plan.append(E('div','Areas: '+areas.join(' · '),'area-line'));
  section.append(plan);
- if(!inactive||n||editing){
-  const body=E('div',null,'slot-materials'),mh=E('div',null,'slot-materials-head');
-  mh.append(E('h4',n?'Materials ('+n+')':'Materials'));body.append(mh);
-  if(!n)body.append(E('p','No materials selected.','slot-empty'));
-  renderSlotContents(body,i);section.append(body)
- }
+ const body=E('div',null,'slot-materials'),mh=E('div',null,'slot-materials-head');
+ mh.append(E('h4',n?'Materials ('+n+')':'Materials'));body.append(mh);
+ if(!n)body.append(E('p','No materials selected.','slot-empty'));
+ renderSlotContents(body,i);section.append(body);
  slots.append(section)
 }
 function renderMaterials(){

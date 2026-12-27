@@ -1,105 +1,212 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gateway Live — Learning Pack 01</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Gateway · Learning Pack</title>
+<link data-course-added rel="icon" href="../favicon.png"><script data-course-added src="../course-data.js"></script><script data-course-added src="../course-core.js"></script>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;color:#172e3b;font:15px/1.45 Arial,Helvetica,sans-serif}main{max-width:780px;margin:0 auto;padding:9px 12px 14px}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #b88d3e;outline-offset:2px}button{border:0}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.hero{background:linear-gradient(#243c48,#112c3e 25%);color:white;border-radius:8px;text-align:center;padding:16px 10px 17px;margin-bottom:12px}.hero h1{font-size:24px;color:#e5c27b;margin:0 0 4px;line-height:1.35}.hero h2{font-size:15px;margin:0;font-weight:700}.section{border:1px solid #e0e0e0;border-radius:8px;overflow:hidden;margin:0 0 12px;background:#fafafa}.head{background:#153747;color:white;padding:13px 12px;min-height:51px;display:flex;align-items:center;justify-content:space-between;font-size:19px;font-weight:700;text-align:left;width:100%;margin:0;line-height:1.3}.head.click:hover{background:#244e60}.desc{padding:7px 8px;color:#626262;font-size:14px;min-height:33px}.tags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;background:white}.tag{border-radius:5px;text-align:left;padding:13px 12px;min-height:50px;display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:600;color:#153747;background:#e4edef}.tag.skills{background:#e1eeea;color:#21665e}.tag.wheel{background:#f0e6cd;color:#74551e}.tag:hover{filter:brightness(.95)}.arrow{font-size:25px;font-weight:400;line-height:1}.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-top:1px solid #e0e0e0;padding:12px 0;color:#52646d}.tools button,.action{background:#153747;color:white;border-radius:5px;padding:8px 13px;font-weight:600}.tools label{font-size:13px}.tools select,.tools input{border:1px solid #bfcbd0;border-radius:4px;padding:7px;background:white;color:#153747}.tools input{width:64px}.secondary{background:#edf1f3!important;color:#153747!important;border:1px solid #c8d3d9!important}.status{font-size:13px;color:#52646d;margin:0 0 10px}.panel{border:1px solid #d5dfe3;border-radius:8px;overflow:hidden}.panel-body{padding:14px}.panel-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}.item{margin:0 0 12px;padding:13px;border:1px solid #d5dfe3;border-radius:6px;overflow-wrap:anywhere}.item label{display:block;color:#52646d;font-size:13px;margin:8px 0 4px}.item input,.item textarea{width:100%;padding:8px;border:1px solid #c3cfd5;border-radius:4px;color:#172e3b;background:white}.item textarea{min-height:130px;resize:vertical}.item-controls{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;margin-bottom:8px}.item-controls button{border:1px solid #c8d3d9;background:#f4f6f7;color:#153747;border-radius:4px;padding:4px 10px}.addbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.addbar button{background:#edf1f3;color:#153747;border:1px solid #c8d3d9;border-radius:5px;padding:8px 12px;font-weight:600}.material-text{white-space:pre-wrap;line-height:1.6;font-size:20px;color:#1b292e}.material-title{font-size:22px;margin:0 0 8px;color:#153747}.material-image{max-width:100%;max-height:75vh;display:block;margin:10px auto;object-fit:contain}.material-link{color:#17665e;font-weight:600;font-size:18px}.empty{color:#647780;margin:8px 0}.hint{font-size:13px;color:#647780}.danger{color:#912d27!important}.preview .item{border:none;padding:12px 0}.preview .item+.item{border-top:1px solid #ddd}.preview .edit-only{display:none!important}@media(max-width:450px){main{padding:8px}.head{font-size:17px}.tag{font-size:14px;padding:11px 8px}.tools{gap:6px}.hero h1{font-size:22px}}@media print{.tools,.panel-bar,.addbar,.item-controls{display:none!important}main{max-width:none}}
-.lab-menu-body{padding:12px;display:grid;gap:8px}.lab-menu-body .tag{width:100%;font-size:16px;min-height:48px}.lab-menu-body .group{border:1px solid #d5dfe3;border-radius:6px;overflow:hidden}.lab-menu-body .group h4{margin:0;padding:10px 12px;color:#153747;background:#edf1f3;font-size:16px}.lab-menu-body .group .tag{border-radius:0;border-top:1px solid #fff;padding-left:22px}.lab-menu-body .tag.skills{color:#21665e;background:#e1eeea}.lab-menu-body .group.skills h4{color:#21665e;background:#d6e8e2}.lab-menu-body .tag:hover{filter:brightness(.95)}
+:root{--ink:#172e3b;--nav:#112c3e;--accent:#256b81;--muted:#60717a;--line:#d5dfe0;--paper:#f7f8f6;--white:#fff}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}main{max-width:1080px;padding:24px 20px 60px;margin:auto}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}button,input,textarea,select{font:inherit;color:inherit}button,.action{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:7px;background:white;padding:9px 14px;text-decoration:none;cursor:pointer;line-height:1.35}button:hover,.action:hover{background:#edf2f2;text-decoration:none}button.primary,.action.primary{background:var(--nav);border-color:var(--nav);color:white}button.primary:hover,.action.primary:hover{background:#244858}button:disabled{opacity:.5;cursor:default}button.danger{color:#8e3232}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #aa8747;outline-offset:3px}input,textarea,select{width:100%;border:1px solid #b9c9cc;background:white;border-radius:6px;padding:10px 12px;min-width:0}textarea{min-height:180px;resize:vertical}label{display:flex;flex-direction:column;gap:5px;font-size:.86rem;color:#425966}h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.2;overflow-wrap:anywhere}h2{font-size:1.26rem;margin-bottom:10px}h3{font-size:1.08rem}h4{font-size:1rem}small,.muted{color:var(--muted)}.brand{font-size:.92rem;color:var(--muted);margin:0 0 8px}.back{display:inline-block;margin-bottom:18px}.title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}.subtitle{margin:7px 0 0;color:var(--muted)}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.toolbar{margin:20px 0 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;background:var(--paper);position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line)}.toolbar .bar{margin:0}.status{font-size:.86rem;color:var(--muted);min-height:1.3em;margin-bottom:12px}.card{background:white;border:1px solid var(--line);border-radius:10px;padding:20px;margin:12px 0}.meta-grid{display:grid;grid-template-columns:2fr 1fr 1.3fr;gap:12px;align-items:end}.meta-grid label:first-child{min-width:0}.minor{margin-top:10px}.minor summary{color:var(--muted);font-size:.85rem;cursor:pointer}.minor input{max-width:110px;margin-top:8px}.roadmap summary{cursor:pointer;font-size:1.13rem;font-weight:650}.roadmap .scroll{overflow:auto;margin-top:12px}.roadmap table{width:100%;min-width:500px;border-collapse:collapse;font-size:.88rem;table-layout:fixed}.roadmap th,.roadmap td{padding:9px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}.roadmap th{background:#e8eeed;font-weight:600}.roadmap th:first-child{width:14%}.roadmap tr:last-child td{border-bottom:0}.roadmap p{font-size:.86rem;color:var(--muted);margin-top:10px}.materials-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:25px 0 8px}.materials-title h2{margin:0}.section-title{font-size:1.2rem;margin:26px 0 9px;padding-bottom:7px;border-bottom:2px solid #bfcfd0;font-weight:650}.category{margin:0 0 22px}.category-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px;flex-wrap:wrap}.category-head h3{color:#385664;font-size:1rem;font-weight:650}.material{background:white;border:1px solid var(--line);border-radius:9px;padding:17px 19px;margin:8px 0;overflow-wrap:anywhere}.material h4{font-size:1.04rem;margin-bottom:7px}.material .text{white-space:pre-wrap;line-height:1.6;color:#253f4b}.material .image{display:block;max-width:100%;max-height:500px;object-fit:contain;margin:8px 0}.material .resource{display:inline-block;color:var(--accent);text-decoration:underline;padding:4px 0}.material .inventory{font-size:.84rem;color:var(--muted);margin:8px 0 0}.material-actions{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:6px;margin-top:13px;border-top:1px solid #e6eceb;padding-top:9px}.material-actions button,.category-head button{font-size:.85rem;padding:6px 10px}.material-actions details,.workspace-more{position:relative}.material-actions summary{cursor:pointer;color:var(--muted);padding:4px 6px;font-size:.85rem}.material-actions details .bar{justify-content:flex-end;margin-top:5px}.empty{padding:22px;border:1px dashed #b9c9cc;border-radius:10px;color:var(--muted);background:#fff;margin-top:12px}.empty p{margin-bottom:5px}.empty button{margin-top:10px}.no-material{margin-top:8px}.error{color:#8e3232}.dialog{width:min(670px,calc(100vw - 28px));max-height:90vh;overflow:auto;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px #18323f25;padding:21px;color:var(--ink);background:white}.dialog::backdrop{background:#112c3e66}.dialog .fields{display:grid;gap:13px;margin:12px 0}.dialog .twocol{display:grid;gap:12px;grid-template-columns:1.5fr 1fr}.dialog .bar{justify-content:flex-end}.dialog .minor label{margin-top:8px}.dialog .minor input{max-width:none}.dialog .hint{font-size:.85rem;color:var(--muted)}.dialog .attachment{font-size:.85rem;color:var(--muted);overflow-wrap:anywhere}.footer{margin-top:30px;font-size:.84rem;color:var(--muted)}@media(max-width:640px){main{padding:16px 13px 40px}.meta-grid,.dialog .twocol{grid-template-columns:1fr}.toolbar{position:static}.card,.material{padding:15px}.title-row{display:block}.toolbar .bar{width:100%}}@page{size:A4;margin:14mm}@media print{body{background:white;font-size:11pt}main{padding:0;max-width:none}.noprint,.toolbar,.status,.material-actions,.category-head button,.roadmap,.empty button,.footer,dialog{display:none!important}.material{box-shadow:none;border:0;border-bottom:1px solid #d5dfe0;border-radius:0;padding:9pt 0;break-inside:avoid}.section-title,.category-head{break-after:avoid}.material .image{max-height:220mm;max-width:100%}.category{margin-bottom:10pt}a{color:#256b81}}
 
-/* Printable full-pack plan (screen interface is unchanged). */
-#print-plan{display:none}
-@page{size:A4;margin:15mm 15mm 17mm}
-@media print{
-  html,body{background:white!important;color:#172e3b;font:11pt/1.45 Arial,Helvetica,sans-serif}
-  #app{display:none!important}#print-plan{display:block!important;max-width:none;padding:0;margin:0}
-  #print-plan *{box-sizing:border-box;overflow-wrap:anywhere;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .pp-header{border-bottom:2pt solid #b88d3e;padding:0 0 8pt;margin:0 0 12pt;break-after:avoid}
-  .pp-header h1{font-size:21pt;color:#153747;margin:0}.pp-header h2{font-size:13pt;margin:2pt 0 0;color:#52646d}
-  .pp-main{font-size:13pt;background:#153747;color:white;padding:5pt 8pt;margin:12pt 0 5pt;break-after:avoid}
-  .pp-sub{font-size:12pt;color:#153747;border-bottom:1pt solid #c8d3d9;padding:2pt 0;margin:8pt 0 4pt;break-after:avoid}
-  .pp-group{font-size:11pt;color:#21665e;margin:8pt 0 4pt;break-after:avoid}
-  .pp-cat{font-size:11pt;color:#153747;margin:6pt 0 3pt;break-after:avoid}
-  .pp-empty{font-size:10pt;color:#647780;margin:2pt 0 5pt;break-inside:avoid}
-  .pp-item{margin:4pt 0 9pt;padding:0 0 5pt;border-bottom:.5pt solid #d5dfe3}
-  .pp-item-title{font-size:11pt;margin:0 0 3pt;break-after:avoid}
-  .pp-text{white-space:pre-wrap;orphans:3;widows:3}
-  .pp-image{max-width:100%;max-height:225mm;display:block;object-fit:contain;margin:5pt auto;break-inside:avoid}
-  .pp-link{color:#17665e;text-decoration:underline;word-break:break-word}
-  .pp-file{font-size:10pt;color:#52646d;margin:3pt 0;break-inside:avoid}
-}
-</style><link data-course-added rel="stylesheet" href="connector.css"><script data-course-added src="../course-data.js"></script><script data-course-added src="../course-core.js"></script></head><body><main id="app">
-<div class="hero"><h1>GATEWAY LIVE</h1><h2 id="pack-title">LEARNING PACK 01</h2></div>
-<div id="map">
-<section class="section"><button class="head click" data-open="spark">THE SPARK <span class="arrow" aria-hidden="true">›</span></button><div class="desc">Opening oral activity</div></section>
-<section class="section"><h3 class="head">THE LAB</h3><div class="tags"><button class="tag" data-open="language">Language Development <span class="arrow" aria-hidden="true">›</span></button><button class="tag skills" data-open="skills">Skills Development <span class="arrow" aria-hidden="true">›</span></button></div></section>
-<section class="section"><button class="head click" data-open="flashcard">TODAY'S FLASHCARD <span class="arrow" aria-hidden="true">›</span></button><div class="desc">Permanent lexical feature — every session</div></section>
-<section class="section"><h3 class="head">THE WHEEL</h3><div class="tags"><button class="tag wheel" data-open="projects">Project Paths <span class="arrow" aria-hidden="true">›</span></button><button class="tag wheel" data-open="curiosity">Curiosity Starters <span class="arrow" aria-hidden="true">›</span></button><button class="tag wheel" data-open="floor">Take the Floor <span class="arrow" aria-hidden="true">›</span></button><button class="tag wheel" data-open="watch">Watch, Listen &amp; Respond <span class="arrow" aria-hidden="true">›</span></button></div></section>
-<section class="section"><button class="head click" data-open="run">RUN-THROUGH <span class="arrow" aria-hidden="true">›</span></button><div class="desc">Certification practice</div></section>
-<section class="section"><button class="head click" data-open="closing">CLOSING BRIEF <span class="arrow" aria-hidden="true">›</span></button><div class="desc">Homework, preparation and continuity</div></section>
-</div>
-<div id="lab-menu" hidden><div class="panel-bar"><button class="action secondary" id="lab-back">← Learning Pack</button></div><section class="panel"><h3 class="head" id="lab-title"></h3><div class="lab-menu-body" id="lab-items"></div></section></div>
-<div id="panel" hidden><div class="panel-bar"><button class="action secondary" id="back">← Learning Pack</button><button class="action" id="view">Preview</button></div><section class="panel"><h3 class="head" id="section-title"></h3><div class="panel-body"><div id="items"></div><div class="addbar edit-only" id="addbar"><button data-add="text">+ Text / exercise</button><button data-add="image">+ Image</button><button data-add="link">+ Link</button><button data-add="file">+ File</button></div><p class="hint edit-only">Add as many items as you need, in any order. Images and attached files are embedded when you save the pack.</p></div></section></div>
-<div class="tools"><label for="level">Level</label><select id="level"><option value="">Select</option><option>B2</option><option>C1</option></select><label for="number">Pack no.</label><input id="number" type="number" min="1" max="999" value="1"><button id="save">Save Learning Pack (HTML)</button><button id="pdf" class="secondary">Save Plan (PDF)</button></div><p class="status" id="status" role="status">Save the HTML file to keep your work. You can reopen it and continue editing.</p>
+.component{margin:18px 0 25px;border:1px solid var(--line);border-radius:11px;background:white;overflow:hidden;scroll-margin-top:85px}
+.component-head{background:#153747;color:white;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 17px;flex-wrap:wrap}
+.component-head h2{margin:0;font-size:1.16rem;font-weight:650}.component-head small{color:#d9e8e9;white-space:nowrap}
+.component-body{padding:13px 17px 17px}.component-head button{color:#153747;background:white;font-size:.83rem;padding:6px 10px}.component-head button:hover{background:#edf4f3}
+.sub-area{padding:12px 0 4px}.sub-area+.sub-area{border-top:1px solid var(--line);margin-top:15px}.sub-area-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}.sub-area-head h3{color:#21665e;font-size:1.06rem;font-weight:650}.sub-area-head button{font-size:.83rem;padding:6px 10px}
+.component .category{margin:0 0 12px}.component .material{background:#fcfdfc}.component .category-head{margin:9px 0 4px}
+.muted-slot{font-size:.89rem;color:var(--muted);padding:4px 0 7px}.plan-block{background:#f0f5f4;border-left:3px solid #6b9b8c;border-radius:4px;padding:10px 12px;margin:10px 0 4px}
+.plan-block h4{font-size:.89rem;color:#355b58;margin:0 0 7px}.plan-row{padding:7px 0;display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;border-top:1px solid #d5e1de}.plan-row:first-of-type{border-top:0}.plan-when{color:#60717a;font-size:.83rem;font-weight:600}.plan-focus{font-size:.92rem;color:#203e40}.plan-cats{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 0}.plan-cats button{background:#fff;font-size:.78rem;padding:4px 7px;line-height:1.3;color:#295b57;border-color:#b9cfca}.plan-cats button:hover{background:#dcece6}.plan-cats .planned-label{font-size:.83rem;color:#355b58}.plan-help{font-size:.79rem;color:#60717a;margin:5px 0 0}.plan-hw{font-size:.85rem;color:#355b58;margin-top:3px}.pack-jump{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 18px}.pack-jump a{border:1px solid var(--line);border-radius:5px;padding:6px 10px;font-size:.86rem;background:white;color:#153747}.pack-jump a:hover{background:#e8f0ee}.roadmap-link{margin-left:8px;font-size:.87rem;font-weight:normal;text-decoration:underline}
+@media(max-width:640px){.component-body,.component-head{padding:10px 12px}.plan-row{grid-template-columns:1fr;gap:2px}.component{scroll-margin-top:12px}}
+@media print{.component{border:0;overflow:visible;margin:10pt 0;break-inside:auto}.component-head{background:#153747!important;color:white!important;print-color-adjust:exact;-webkit-print-color-adjust:exact;padding:6pt 9pt;break-after:avoid}.component-head button,.sub-area-head button,.plan-cats button,.pack-jump{display:none!important}.component-body{padding:3pt 0}.plan-block{padding:5pt 8pt;margin:5pt 0;break-inside:avoid}.plan-row{grid-template-columns:75pt 1fr}.component .material{background:white}.component-head small{color:white!important}.plan-print-category{display:inline!important}}
+@media screen{.plan-print-category{display:none!important}}
+.material.just-added{border:2px solid #388374;background:#f2faf6}.added-note{font-size:.85rem;color:#21665e;font-weight:650;margin-bottom:8px}.material:focus{outline:none}
+</style></head>
+<body><main id="app">
+<a id="back-to-packs" class="back noprint" href="../workspace.html#learning-packs" hidden>‹ Learning Packs</a>
+<header><p class="brand">Gateway Live · Learning Pack</p><div class="title-row"><div><h1 id="pack-title">Learning Pack</h1><p id="pack-subtitle" class="subtitle"></p></div></div></header>
+<div class="toolbar noprint"><div class="bar" id="primary-actions"><button id="edit-pack" class="primary" hidden>Edit pack</button><button id="save-pack" class="primary" hidden>Save pack</button><button id="preview-pack" hidden>View pack</button><a id="use-pack" class="action" hidden>Create session</a><button id="add-material" hidden>+ Add material</button></div><div class="bar"><button id="save-html">Save HTML</button><button id="save-pdf">Save PDF</button></div></div>
+<p id="status" class="status" role="status">Ready to add materials.</p>
+<section id="pack-settings" class="card noprint" hidden><div class="meta-grid"><label>Pack title<input id="title-input" required placeholder="e.g. January 2027 — 1B2"></label><label>Level<select id="level"><option value="">Choose level</option><option value="B2">B2</option><option value="C1">C1</option></select></label><label id="cycle-label">Planning cycle<select id="cycle"></select></label></div><details class="minor"><summary>Pack number</summary><input id="number" type="number" min="1" max="999" aria-label="Pack number"></details></section>
+<details id="roadmap" class="card roadmap noprint" hidden><summary id="roadmap-title">Mosaic plan</summary><div id="roadmap-table" class="scroll"></div><p>Monthly roadmap from the Teaching Mosaic. This is planning, not prepared materials. The relevant planned areas appear below in the Gateway components.</p></details>
+<div class="materials-title"><h2>Preparation &amp; materials</h2><p id="pack-count" class="muted"></p></div><nav id="pack-jump" class="pack-jump noprint" aria-label="Jump to Gateway component"></nav><div id="materials"></div>
+<footer class="footer">Gloria Hidalgo-Machirant (EOI) · with the assistance of ChatGPT</footer>
 </main>
-<section id="print-plan" aria-label="Printable Learning Pack"></section>
+<dialog id="material-dialog" class="dialog"><div id="material-form" role="group" aria-labelledby="dialog-title"><h2 id="dialog-title">Add material</h2><div class="fields"><div class="twocol"><label>Area<select id="material-category" required></select></label><label>Material type<select id="material-type" required><option value="text">Text / exercise</option><option value="link">Link</option><option value="image">Image</option><option value="file">File</option></select></label></div><label>Title<input id="material-title" placeholder="Name of the resource"></label><label id="text-field">Text / exercise<textarea id="material-text"></textarea></label><label id="link-field" hidden>Link<input id="material-url" type="url" placeholder="https://…"></label><div id="file-field" hidden><label>Choose attachment<input id="material-file" type="file"></label><p class="attachment" id="file-name"></p><p class="hint">Files larger than 20 MB: add a link instead.</p></div><details class="minor"><summary>Inventory label (optional)</summary><label>Content to record for the group<input id="material-inventory"></label></details><p id="material-error" class="error" role="alert" hidden></p></div><div class="bar"><button id="cancel-material" type="button">Cancel</button><button id="apply-material" type="button" class="primary">Add to pack</button></div></div></dialog>
 <script type="application/json" id="pack-data">{"level":"","number":1,"sections":{}}</script>
+<script type="application/json" id="pack-meta">{"title":"","cycle":null}</script>
 <script>
 'use strict';
-const labels={spark:'The Spark',language:'Language Development',skills:'Skills Development',flashcard:"Today's Flashcard",projects:'Project Paths',curiosity:'Curiosity Starters',floor:'Take the Floor',watch:'Watch, Listen & Respond',run:'Run-through',closing:'Closing Brief'};
-const menus={
- language:[['goals','Communicative Goals'],['grammar','Grammar'],['vocabulary','Vocabulary'],['pronunciation','Pronunciation'],['Use of English',[['transfers','Transfers'],['transformations','Transformations'],['word-formation','Word Formation'],['upgrading','Upgrading'],['lexical-networks','Lexical Networks'],['cloze-fragments','Cloze Fragments']]]],
- skills:[['reading','Reading'],['listening','Listening'],['oral-production','Oral Production'],['oral-interaction','Oral Interaction'],['Writing',[['writing-assignments','Writing Assignments'],['writing-craft','Writing Craft'],['writing-boosters','Writing Boosters']]],['mediation','Mediation']]
-};
-const parents={};for(const [parent,entries] of Object.entries(menus)){for(const [key,value] of entries){for(const [id,title] of Array.isArray(value)?value:[[key,value]]){labels[id]=title;parents[id]=parent}}}
-const $=id=>document.getElementById(id); const state=JSON.parse($('pack-data').textContent); for(const key of Object.keys(labels)) if(!Array.isArray(state.sections[key])) state.sections[key]=[];
-// The catalogue can preselect the level and next number for a new blank pack only.
-if(!state.level){const params=new URLSearchParams(location.search), level=params.get('level'), number=Number(params.get('number'));if(['B2','C1'].includes(level))state.level=level;if(Number.isInteger(number)&&number>=1&&number<=999)state.number=number;}
-let active=null, preview=false, dirty=false, pending=0; const el=(tag,cls,text)=>{const a=document.createElement(tag);if(cls)a.className=cls;if(text!==undefined)a.textContent=text;return a};
-function changed(){dirty=true;$('status').textContent='Unsaved changes — save the HTML to keep them.'}
-function header(){ $('pack-title').textContent='LEARNING PACK '+String(state.number).padStart(2,'0')+(state.level?' · '+state.level:''); document.title='Gateway Live — '+$('pack-title').textContent; }
-$('level').value=state.level; $('number').value=state.number;header();
-$('level').onchange=()=>{state.level=$('level').value;header();changed()};$('number').onchange=()=>{state.number=Math.min(999,Math.max(1,Math.floor(Number($('number').value)||1)));$('number').value=state.number;header();changed()};
-function openMenu(key){active=null;preview=false;$('map').hidden=true;$('panel').hidden=true;$('lab-menu').hidden=false;$('lab-title').textContent=labels[key];const body=$('lab-items');body.replaceChildren();function addTag(parent,id,title){const b=el('button','tag'+(key==='skills'?' skills':''),title);b.dataset.labOpen=id;const arrow=el('span','arrow','›');arrow.setAttribute('aria-hidden','true');b.append(arrow);b.onclick=()=>go(id);parent.append(b)}for(const [id,value] of menus[key]){if(Array.isArray(value)){const group=el('div','group'+(key==='skills'?' skills':''));group.append(el('h4','',id));for(const [sub,title] of value)addTag(group,sub,title);body.append(group)}else addTag(body,id,value)}window.scrollTo(0,0)}
-function go(key){if(menus[key]){openMenu(key);return}active=key;preview=false;$('map').hidden=true;$('lab-menu').hidden=true;$('panel').hidden=false;$('section-title').textContent=labels[key];$('back').textContent='← '+(parents[key]?labels[parents[key]]:'Learning Pack');render();window.scrollTo(0,0)}
-function back(){active=null;preview=false;$('panel').hidden=true;$('lab-menu').hidden=true;$('map').hidden=false;window.scrollTo(0,0)}
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>go(b.dataset.open));$('back').onclick=()=>parents[active]?openMenu(parents[active]):back();$('lab-back').onclick=back;$('view').onclick=()=>{preview=!preview;render()};
-function field(parent,name,value,cb,multi=false){const lab=el('label','',name),input=el(multi?'textarea':'input');input.value=value||'';lab.append(input);parent.append(lab);input.oninput=()=>{cb(input.value);changed()};return input}
+const $=id=>document.getElementById(id), E=(tag,txt,cls)=>{const a=document.createElement(tag);if(txt!=null)a.textContent=txt;if(cls)a.className=cls;return a};
+const categories=[['The Spark',[['spark','The Spark']]],['Lab — Language Development',[['goals','Communicative Goals'],['grammar','Grammar'],['vocabulary','Vocabulary'],['pronunciation','Pronunciation'],['transfers','Transfers'],['transformations','Transformations'],['word-formation','Word Formation'],['upgrading','Upgrading'],['lexical-networks','Lexical Networks'],['cloze-fragments','Cloze Fragments']]],['Lab — Skills Development',[['reading','Reading'],['listening','Listening'],['oral-production','Oral Production'],['oral-interaction','Oral Interaction'],['writing-assignments','Writing Genre'],['writing-craft','Writing Craft'],['writing-boosters','Writing Boosters'],['mediation','Mediation']]],['Flashcards',[['flashcard','Flashcards']]],['The Wheel',[['projects','Project Paths'],['curiosity','Curiosity Starters'],['floor','Take the Floor'],['watch','Watch, Listen & Respond']]],['Run-through',[['run','Run-through']]],['Closing Brief',[['closing','Closing Brief']]]];
+const labels=Object.fromEntries(categories.flatMap(([,a])=>a)),q=new URLSearchParams(location.search),jsonCopy=x=>JSON.parse(JSON.stringify(x));
+let state=JSON.parse($('pack-data').textContent),meta=JSON.parse($('pack-meta').textContent),id=null,course=null,editing=false,dirty=false,pending=false,modal=null,saving=false;
+const allKeys=()=>new Set([...Object.keys(labels),...Object.keys(state.sections||{})]);
+function normalise(){state.sections=state.sections&&typeof state.sections==='object'?state.sections:{};for(const k of allKeys())if(!Array.isArray(state.sections[k]))state.sections[k]=[];state.number=Math.min(999,Math.max(1,Number(state.number)||1));}
+function nonempty(i){return !!(i&&(i.title||i.text||i.url||i.data||i.name))}
+const count=()=>Object.values(state.sections).flat().filter(nonempty).length;
+function title(){return meta.title?.trim()||'Learning Pack '+String(state.number).padStart(2,'0')}
+function stableNumber(n){return Math.min(999,Math.max(1,Math.floor(Number(n)||1)))}
 function validURL(v){try{let u=new URL(v);return ['http:','https:','mailto:'].includes(u.protocol)?u.href:null}catch{return null}}
-function fileRead(f,item){if(!f)return;if(f.size>20*1024*1024){alert('Please use a link for files over 20 MB.');return}if(item.type==='image'&&!/^image\/(png|jpeg|gif|webp|bmp|avif)$/i.test(f.type)){alert('Choose a PNG, JPEG, GIF, WebP, BMP or AVIF image.');return}pending++;let reader=new FileReader();reader.onload=()=>{item.data=reader.result;item.name=f.name;changed();pending--;if(active)render()};reader.onerror=()=>{pending--;alert('The file could not be read.')};reader.readAsDataURL(f)}
-function showMaterial(parent,item){if(item.title)parent.append(el('h4','material-title',item.title));if(item.type==='text'&&item.text)parent.append(el('div','material-text',item.text));if(item.type==='image'&&item.data){const img=el('img','material-image');img.src=item.data;img.alt=item.title||item.name||'Image';parent.append(img)}if(item.type==='link'&&validURL(item.url)){const a=el('a','material-link',item.title?'Open link':item.url);a.href=validURL(item.url);a.target='_blank';a.rel='noopener noreferrer';parent.append(a)}if(item.type==='file'&&item.data){const a=el('a','material-link','Open / download '+(item.name||'file'));a.href=item.data;a.download=item.name||'attachment';parent.append(a)}}
-function render(){if(!active)return;const arr=state.sections[active];$('items').replaceChildren();$('panel').classList.toggle('preview',preview);$('view').textContent=preview?'Edit materials':'Preview';if(!arr.length)$('items').append(el('p','empty',preview?'No materials added.':'No materials yet.'));arr.forEach((item,i)=>{const box=el('article','item');$('items').append(box);if(preview){showMaterial(box,item);return}const controls=el('div','item-controls');box.append(controls);for(const [txt,fn,disabled] of [['↑',()=>{[arr[i-1],arr[i]]=[arr[i],arr[i-1]];changed();render()},i===0],['↓',()=>{[arr[i],arr[i+1]]=[arr[i+1],arr[i]];changed();render()},i===arr.length-1],['Remove',()=>{if(confirm('Remove this item?')){arr.splice(i,1);changed();render()}},false]]){const b=el('button',txt==='Remove'?'danger':'',txt);b.disabled=disabled;b.onclick=fn;b.title=txt==='↑'?'Move up':txt==='↓'?'Move down':'Remove item';controls.append(b)}field(box,'Title (optional)',item.title,v=>item.title=v);if(window.GC?.data)field(box,'Course inventory label (optional)',item.inventory,v=>item.inventory=v,true);if(item.type==='text')field(box,'Text / exercise',item.text,v=>item.text=v,true);if(item.type==='link')field(box,'Link (full URL)',item.url,v=>item.url=v);if(item.type==='image'||item.type==='file'){const lab=el('label','',item.type==='image'?'Choose image':'Choose file'),input=el('input');input.type='file';if(item.type==='image')input.accept='image/png,image/jpeg,image/gif,image/webp,image/bmp,image/avif';input.onchange=()=>fileRead(input.files[0],item);lab.append(input);box.append(lab);if(item.name)box.append(el('p','hint',item.name));if(item.data&&item.type==='image'){const img=el('img','material-image');img.src=item.data;img.alt=item.title||item.name;box.append(img)}}})}
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{if(!active)return;state.sections[active].push({type:b.dataset.add,title:'',text:'',url:'',data:'',name:''});changed();render();$('items').lastElementChild?.scrollIntoView({block:'nearest'});$('items').lastElementChild?.querySelector('input')?.focus()});
-$('save').onclick=()=>{if(pending){alert('An attachment is still being loaded.');return}if(!state.level){alert('Choose B2 or C1 before saving.');$('level').focus();return}const copy=document.documentElement.cloneNode(true);copy.querySelectorAll('[data-course-added]').forEach(x=>x.remove());copy.querySelector('#pack-data').textContent=JSON.stringify(state).replace(/</g,'\\u003c');copy.querySelector('#panel').hidden=true;copy.querySelector('#lab-menu').hidden=true;copy.querySelector('#lab-items').replaceChildren();copy.querySelector('#map').hidden=false;copy.querySelector('#items').replaceChildren();copy.querySelector('#print-plan').replaceChildren();copy.querySelector('#status').textContent='Save the HTML file to keep your work. You can reopen it and continue editing.';copy.querySelector('#panel').classList.remove('preview');const blob=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob),a=el('a');a.href=url;a.download='gateway-live-'+state.level.toLowerCase()+'-pack-'+String(state.number).padStart(2,'0')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);dirty=false;$('status').textContent='HTML export requested. Keep the saved file and reopen it to continue editing.'};
+function setStatus(s){$('status').textContent=s}
+function markDirty(){dirty=true;setStatus('Unsaved changes');if(course)$('save-pack').hidden=false}
+function attachLink(href,label,download){let a=E('a',label,'resource');a.href=href;if(download)a.download=download;else{a.target='_blank';a.rel='noopener noreferrer'}return a}
+function button(label,fn,cls){let b=E('button',label,cls);b.type='button';b.onclick=fn;return b}
+function renderItem(item){let a=E('article',null,'material');if(item.title)a.append(E('h4',item.title));else if(item.type==='file'||item.type==='image')a.append(E('h4',item.name||'Attachment'));
+ if(item.type==='text'&&item.text)a.append(E('div',item.text,'text'));
+ if(item.type==='link'&&item.url){const u=validURL(item.url);a.append(u?attachLink(u,item.title?'Open resource':item.url):E('p',item.url,'text'))}
+ if(item.type==='image'&&/^data:image\/(png|jpeg|gif|webp|bmp|avif);base64,/i.test(item.data||'')){const image=E('img',null,'image');image.src=item.data;image.alt=item.title||item.name||'Image';a.append(image)}
+ if(item.type==='file'&&/^data:[^,]*;base64,/i.test(item.data||''))a.append(attachLink(item.data,'Open / download '+(item.name||'attachment'),item.name||'attachment'));
+ if(item.inventory&&editing)a.append(E('p','Inventory: '+item.inventory,'inventory'));
+ return a;
+}
 
-function buildPrintPlan(){
- const root=$('print-plan');root.replaceChildren();
- const heading=el('header','pp-header');heading.append(el('h1','','GATEWAY LIVE'),el('h2','',$('pack-title').textContent));root.append(heading);
- function addItems(parent,key){
-  const arr=state.sections[key].filter(item=>item.title?.trim()||item.text?.trim()||item.url?.trim()||item.data||item.name);
-  if(!arr.length){parent.append(el('p','pp-empty','No materials added.'));return}
-  for(const item of arr){
-   const box=el('div','pp-item');if(item.title?.trim())box.append(el('h5','pp-item-title',item.title));
-   if(item.type==='text'&&item.text)box.append(el('div','pp-text',item.text));
-   if(item.type==='image'&&item.data){const img=el('img','pp-image');img.src=item.data;img.alt=item.title||item.name||'Image';box.append(img)}
-   if(item.type==='link'&&item.url){const url=validURL(item.url);if(url){const a=el('a','pp-link',item.url);a.href=url;box.append(a)}else box.append(el('div','pp-text',item.url))}
-   if(item.type==='file'&&(item.name||item.data))box.append(el('p','pp-file','Attachment: '+(item.name||'File')+' (available in the editable HTML pack)'));
-   parent.append(box);
+const componentDefs=[
+ {id:'spark',title:'The Spark',groups:[0]},
+ {id:'lab',title:'The Lab',groups:[1,2]},
+ {id:'flashcard',title:"Today's Flashcard",groups:[3]},
+ {id:'wheel',title:'The Wheel',groups:[4]},
+ {id:'run',title:'Run-through',groups:[5]},
+ {id:'closing',title:'Closing Brief',groups:[6]}
+];
+const groupIndex=Object.fromEntries(categories.flatMap(([,a],g)=>a.map(([k])=>[k,g])));
+const groupKeys=g=>categories[g][1];
+function roadmapData(){
+ const n=Number(meta.cycle),t=Math.floor((n-1)/3),m=(n-1)%3,road=course?.work.mosaic?.terms?.[t];
+ if(road&&m>=0&&m<3)return {label:road.packs?.[m],focus:road.focus?.[m]||[],checks:road.checks?.[m]||{}};
+ return meta.roadmapSnapshot||null;
+}
+function sessionLabel(i){return 'Week '+(Math.floor(i/2)+1)+' · S'+(i%2+1)}
+// Explicit Mosaic ticks are the source of planned categories. Explicit homework
+// labels in free text are also preserved, separately from the checked categories.
+function plannedGroups(){
+ const road=roadmapData(),out=categories.map(()=>[]);
+ if(!road)return out;
+ for(let i=0;i<8;i++){
+  const raw=String(road.focus?.[i]||'').trim();
+  const parts=raw.split('|').map(v=>v.trim()).filter(Boolean);
+  const main=parts.filter(v=>!/^HW(?:\s+rota)?\s*:/i.test(v)&&!/^Closing Brief\s*:/i.test(v)).join(' | ');
+  const hw=parts.filter(v=>/^HW(?:\s+rota)?\s*:/i.test(v));
+  const closing=parts.filter(v=>/^Closing Brief\s*:/i.test(v));
+  const ticked=Object.keys(road.checks||{}).filter(k=>k in groupIndex&&road.checks[k]?.[i]);
+  const checkedGroups=new Set(ticked.map(k=>groupIndex[k]));
+  let focusGroups=[];
+  if(/^(?:Optional\s*[—–-]\s*)?Lab\s*[·:—–-]/i.test(main))focusGroups=[1,2].filter(g=>checkedGroups.has(g));
+  else if(/^(?:Optional\s*[—–-]\s*)?Wheel\s*[·:—–-]/i.test(main))focusGroups=[4];
+  else if(/^(?:Optional\s*[—–-]\s*)?Run-through\s*[·:—–-]/i.test(main))focusGroups=[5];
+  else if(/^(?:The )?Spark\b/i.test(main))focusGroups=[0];
+  else if(/^Today.s Flashcard|^Flashcard\b/i.test(main))focusGroups=[3];
+  else if(/^Closing Brief\b/i.test(main))focusGroups=[6];
+  else focusGroups=[...checkedGroups].filter(g=>g!==3&&g!==6);
+  if(!focusGroups.length&&checkedGroups.size===1&&checkedGroups.has(3)&&/^Flashcard/i.test(main))focusGroups=[3];
+  const homeworkCats=new Set();
+  for(const h of hw){
+   if(/writing booster/i.test(h))homeworkCats.add('writing-boosters');
+   if(/writing craft/i.test(h))homeworkCats.add('writing-craft');
+   if(/full writing task|writing genre/i.test(h))homeworkCats.add('writing-assignments');
+   if(/mediation/i.test(h))homeworkCats.add('mediation');
+  }
+  for(let g=0;g<categories.length;g++){
+   const cats=ticked.filter(k=>groupIndex[k]===g),homeCats=[...homeworkCats].filter(k=>groupIndex[k]===g);
+   const detail=focusGroups.includes(g)?main:'';
+   const homework=(g===2&&homeCats.length)||g===6?hw:[];
+   const brief=g===6?closing:[];
+   if(!cats.length&&!homeCats.length&&!detail&&!homework.length&&!brief.length)continue;
+   out[g].push({i,cats,homeCats,detail,homework,brief});
   }
  }
- function mainSection(title){const sec=el('section');sec.append(el('h2','pp-main',title));root.append(sec);return sec}
- function labSection(parent,key){parent.append(el('h3','pp-sub',labels[key]));for(const [id,value] of menus[key]){if(Array.isArray(value)){parent.append(el('h4','pp-group',id));for(const [sub,title] of value){parent.append(el('h5','pp-cat',title));addItems(parent,sub)}}else{parent.append(el('h4','pp-cat',value));addItems(parent,id)}}}
- addItems(mainSection('THE SPARK'),'spark');
- const lab=mainSection('THE LAB');labSection(lab,'language');labSection(lab,'skills');
- addItems(mainSection("TODAY'S FLASHCARD"),'flashcard');
- const wheel=mainSection('THE WHEEL');for(const id of ['projects','curiosity','floor','watch']){wheel.append(el('h3','pp-sub',labels[id]));addItems(wheel,id)}
- addItems(mainSection('RUN-THROUGH'),'run');addItems(mainSection('CLOSING BRIEF'),'closing');
+ return out;
 }
-$('pdf').onclick=async()=>{
- if(pending){alert('An attachment is still being loaded.');return}
- buildPrintPlan();
- await Promise.all(Array.from($('print-plan').querySelectorAll('img'),img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));
- window.print();
-};
-window.addEventListener('beforeprint',()=>{if(!$('print-plan').children.length)buildPrintPlan()});
-window.addEventListener('afterprint',()=>{$('print-plan').replaceChildren()});
-
+function addControl(title,cat){return button(title,()=>openMaterial(cat),'noprint')}
+function renderPlan(root,g,rows){
+ if(!rows.length)return;
+ const block=E('section',null,'plan-block');
+ block.append(E('h4','From the Mosaic · planned, not prepared'));
+ for(const r of rows){
+  const row=E('div',null,'plan-row'),content=E('div');
+  row.append(E('div',sessionLabel(r.i),'plan-when'),content);
+  if(r.detail)content.append(E('div',r.detail,'plan-focus'));
+  if(r.brief.length)content.append(E('div',r.brief.join(' | '),'plan-focus'));
+  for(const h of r.homework)content.append(E('div',h,'plan-hw'));
+  const cs=[...new Set([...r.cats,...r.homeCats])];
+  if(cs.length){
+   const cats=E('div',null,'plan-cats');
+   for(const k of cs){const b=addControl('+ '+labels[k],k);b.title='Add prepared material to '+labels[k];cats.append(b,E('span',labels[k]+(k===cs[cs.length-1]?'':' · '),'plan-print-category'))}
+   content.append(cats);
+  }
+  block.append(row);
+ }
+ block.append(E('p','Use + to add material in a planned area. Materials remain separate from the roadmap.','plan-help noprint'));
+ root.append(block);
+}
+function renderCategory(root,cat,name,showName){
+ const entries=state.sections[cat]||[];if(!entries.some(nonempty))return;
+ const c=E('div',null,'category'),head=E('div',null,'category-head');
+ if(showName)head.append(E('h3',name));else if(editing)head.append(E('span'));
+ if(editing)head.append(addControl('+ Add material',cat));
+ if(head.children.length)c.append(head);
+ entries.forEach((item,index)=>{
+  if(!nonempty(item))return;
+  const card=renderItem(item);card.id='material-'+cat+'-'+index;card.tabIndex=-1;
+  if(editing){
+   const a=E('div',null,'material-actions');
+   a.append(button('Edit',()=>openMaterial(cat,index)),button('Add below',()=>openMaterial(cat,null,index+1)));
+   const more=E('details'),summary=E('summary','More'),bar=E('div',null,'bar');
+   const up=button('Move up',()=>move(cat,index,-1)),down=button('Move down',()=>move(cat,index,1));up.disabled=index===0;down.disabled=index===entries.length-1;
+   bar.append(up,down,button('Remove',()=>{if(confirm('Remove this material from the pack?')){entries.splice(index,1);markDirty();renderMaterials()}},'danger'));more.append(summary,bar);a.append(more);card.append(a)
+  }
+  c.append(card);
+ });
+ root.append(c);
+}
+function renderMaterials(){
+ const root=$('materials'),jump=$('pack-jump'),plans=plannedGroups();root.replaceChildren();jump.replaceChildren();
+ const total=count();$('pack-count').textContent=total+' prepared material'+(total===1?'':'s');
+ for(const comp of componentDefs){
+  const j=E('a',comp.title);j.href='#component-'+comp.id;jump.append(j);
+  const section=E('section',null,'component');section.id='component-'+comp.id;
+  const head=E('header',null,'component-head'),actions=E('div',null,'bar');
+  const keys=comp.groups.flatMap(groupKeys),num=keys.reduce((a,[k])=>a+(state.sections[k]||[]).filter(nonempty).length,0);
+  head.append(E('h2',comp.title));actions.append(E('small',num+' prepared'));
+  if(comp.groups.length===1)actions.append(addControl('+ Add material',keys[0][0]));
+  head.append(actions);section.append(head);
+  const body=E('div',null,'component-body');
+  for(const g of comp.groups){
+   const sub=E('div',null,comp.groups.length>1?'sub-area':'');
+   if(comp.groups.length>1){
+    const sh=E('div',null,'sub-area-head');
+    sh.append(E('h3',g===1?'Language Development':'Skills Development'),addControl('+ Add material',groupKeys(g)[0][0]));sub.append(sh);
+   }
+   const actual=groupKeys(g).filter(([k])=>state.sections[k]?.some(nonempty));
+   if(!actual.length)sub.append(E('p','No prepared materials yet.','muted-slot'));
+   for(const [k,name] of actual)renderCategory(sub,k,name,groupKeys(g).length>1);
+   renderPlan(sub,g,plans[g]);
+   body.append(sub);
+  }
+  section.append(body);root.append(section);
+ }
+ const unknown=Object.keys(state.sections).filter(k=>!(k in groupIndex)&&state.sections[k]?.some(nonempty));
+ if(unknown.length){const other=E('section',null,'component');const h=E('header',null,'component-head');h.append(E('h2','Other materials'));other.append(h);const b=E('div',null,'component-body');for(const k of unknown)renderCategory(b,k,k,true);other.append(b);root.append(other)}
+}
+function move(cat,i,offset){const arr=state.sections[cat],n=i+offset;if(n<0||n>=arr.length)return;[arr[i],arr[n]]=[arr[n],arr[i]];markDirty();renderMaterials()}
+function fillCycle(){const select=$('cycle');select.replaceChildren();const termNames=['October','November','December','January','February','March','April','May','June'];for(let i=1;i<=9;i++){let t=Math.floor((i-1)/3),m=(i-1)%3;const actual=course?.work.mosaic?.terms?.[t]?.packs?.[m];const name=actual&&!/^Pack \d+$/i.test(actual)?actual:termNames[i-1];const opt=E('option',name+' · Cycle '+i);opt.value=String(i);select.append(opt)}select.value=String(meta.cycle||4)}
+function renderRoadmap(){const box=$('roadmap'),road=roadmapData(),focus=road?.focus||[],checks=road?.checks||{};if(!focus.some(Boolean)&&!Object.values(checks).some(a=>a.some(Boolean))){box.hidden=true;return}box.hidden=false;$('roadmap-title').textContent=(road.label||'Monthly roadmap')+' — Mosaic plan';let table=E('table'),h=E('thead'),r=E('tr');for(const text of ['Week','Session 1','Session 2']){const th=E('th',text);th.scope='col';r.append(th)}h.append(r);table.append(h);const b=E('tbody');for(let i=0;i<4;i++){const tr=E('tr');tr.append(E('td','Week '+(i+1)));for(const j of [2*i,2*i+1]){const td=E('td',focus[j]||'—');const planned=Object.keys(checks).filter(k=>labels[k]&&checks[k]?.[j]);if(planned.length)td.append(E('div',planned.map(k=>labels[k]).join(' · '),'plan-help'));tr.append(td)}b.append(tr)}table.append(b);$('roadmap-table').replaceChildren(table)}
+function render(){normalise();$('pack-title').textContent=title();document.title=title()+' · Gateway';$('pack-subtitle').textContent=[state.level,meta.cycle?'Cycle '+meta.cycle:null].filter(Boolean).join(' · ');$('pack-settings').hidden=!editing;$('edit-pack').hidden=editing;$('save-pack').hidden=!course||(!editing&&!dirty&&!!id);$('preview-pack').hidden=!editing;$('add-material').hidden=!editing;$('back-to-packs').hidden=!course;$('cycle-label').hidden=!course;$('use-pack').hidden=editing||!course||!id;if(course&&id)$('use-pack').href='session.html?pack='+encodeURIComponent(id);$('title-input').value=meta.title||title();$('level').value=state.level;$('number').value=state.number;fillCycle();renderRoadmap();renderMaterials()}
+function setMode(edit){editing=edit;render();if(course&&id)history.replaceState(null,'','?id='+encodeURIComponent(id)+(edit?'&mode=edit':''));window.scrollTo(0,0)}
+function fillCategories(){const sel=$('material-category');sel.replaceChildren();const blank=E('option','Choose a Gateway area…');blank.value='';blank.disabled=true;sel.append(blank);for(const [group,arr] of categories){const optgroup=E('optgroup');optgroup.label=group;for(const [id,title] of arr){const o=E('option',title);o.value=id;optgroup.append(o)}sel.append(optgroup)}for(const cat of Object.keys(state.sections).filter(k=>!(k in labels))){const o=E('option',cat);o.value=cat;sel.append(o)}}
+function showType(){const t=$('material-type').value;$('text-field').hidden=t!=='text';$('link-field').hidden=t!=='link';$('file-field').hidden=!['image','file'].includes(t);$('material-url').disabled=t!=='link';$('material-file').accept=t==='image'?'image/png,image/jpeg,image/gif,image/webp,image/bmp,image/avif':''}
+function openMaterial(cat,index,insertAt){if(!editing)setMode(true);fillCategories();const prev=index!=null?state.sections[cat]?.[index]:null;modal={cat,index,insertAt,item:jsonCopy(prev||{type:'text',title:'',text:'',url:'',data:'',name:'',inventory:''})};$('dialog-title').textContent=prev?'Edit material':'Add material';$('apply-material').textContent=prev?'Apply changes':'Add to pack';$('apply-material').disabled=false;$('material-category').value=cat||'';$('material-category').disabled=!!prev;$('material-type').value=modal.item.type||'text';$('material-title').value=modal.item.title||'';$('material-text').value=modal.item.text||'';$('material-url').value=modal.item.url||'';$('material-inventory').value=modal.item.inventory||'';$('material-file').value='';$('file-name').textContent=modal.item.name||'';$('material-error').hidden=true;showType();$('material-dialog').showModal();(cat?$('material-title'):$('material-category')).focus()}
+function error(s){$('material-error').textContent=s;$('material-error').hidden=false;$('material-error').scrollIntoView?.({block:'nearest'});}
+$('material-type').onchange=()=>{showType();$('material-file').value='';$('file-name').textContent=modal?.item.type===$('material-type').value?modal.item.name||'':''};$('cancel-material').onclick=()=>$('material-dialog').close();
+function readFile(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Could not read the file.'));r.readAsDataURL(f)})}
+async function applyMaterial(){if(!modal||pending)return;$('material-error').hidden=true;const cat=$('material-category').value,type=$('material-type').value;if(!cat){error('Choose a Gateway area first.');$('material-category').focus();return}if(!['text','link','image','file'].includes(type)){error('Choose a material type.');return}const old=modal.item,item={...old,type,title:$('material-title').value.trim(),inventory:$('material-inventory').value.trim(),text:type==='text'?$('material-text').value:'',url:type==='link'?$('material-url').value.trim():'',data:old.type===type&&['image','file'].includes(type)?old.data||'':'',name:old.type===type&&['image','file'].includes(type)?old.name||'':''};
+ if(type==='text'&&!item.text.trim()){error('Enter the text or exercise.');return}if(type==='link'&&!validURL(item.url)){error('Enter a valid complete link.');return}if(['image','file'].includes(type)){const f=$('material-file').files?.[0];if(f){if(f.size>20*1024*1024){error('Use a link for attachments larger than 20 MB.');return}if(type==='image'&&!/^image\/(png|jpeg|gif|webp|bmp|avif)$/i.test(f.type)){error('Choose a supported image file.');return}pending=true;$('apply-material').disabled=true;try{item.data=await readFile(f);item.name=f.name}catch(err){error(err.message);return}finally{pending=false;$('apply-material').disabled=false}}if(!item.data){error('Choose a file.');return}}
+ if(!item.title&&type==='text')item.title=item.text.trim().split('\n')[0].slice(0,75);if(!item.title&&type==='link')item.title=item.url;if(!item.title&&item.name)item.title=item.name;
+ if(!Array.isArray(state.sections[cat]))state.sections[cat]=[];let arr=state.sections[cat],index=modal.index!=null?modal.index:modal.insertAt!=null?modal.insertAt:arr.length;const editingItem=modal.index!=null;if(editingItem)arr[index]=item;else arr.splice(index,0,item);markDirty();$('material-dialog').close();modal=null;renderMaterials();setStatus((editingItem?'Updated in ':'Added to ')+(labels[cat]||cat)+'. '+(course?'Click Save pack to keep it.':'Click Save HTML to keep it.'));const card=$('material-'+cat+'-'+index);if(card){card.classList.add('just-added');card.prepend(E('p',editingItem?'Material updated':'Material added','added-note noprint'));card.scrollIntoView?.({block:'center',behavior:'smooth'});card.focus?.({preventScroll:true});}};
+ $('apply-material').onclick=async()=>{try{await applyMaterial()}catch(err){console.error(err);error('Could not add this material. Your entries have been kept; please try again.')}};
+$('material-dialog').addEventListener('cancel',e=>{if(pending)e.preventDefault()});
+$('title-input').oninput=()=>{meta.title=$('title-input').value;$('pack-title').textContent=title();document.title=title()+' · Gateway';markDirty()};$('level').onchange=()=>{state.level=$('level').value;markDirty();$('pack-subtitle').textContent=[state.level,meta.cycle?'Cycle '+meta.cycle:null].filter(Boolean).join(' · ')};$('number').onchange=()=>{state.number=stableNumber($('number').value);$('number').value=state.number;markDirty()};$('cycle').onchange=()=>{meta.cycle=Number($('cycle').value);markDirty();renderRoadmap();renderMaterials();$('pack-subtitle').textContent=[state.level,'Cycle '+meta.cycle].filter(Boolean).join(' · ')};
+$('edit-pack').onclick=()=>setMode(true);$('preview-pack').onclick=()=>setMode(false);$('add-material').onclick=()=>openMaterial();
+function validate(){if(pending){alert('Wait for the attachment to finish loading.');return false}if(!state.level){alert('Choose a level.');setMode(true);return false}if(!title().trim()){alert('Enter a pack title.');setMode(true);return false}return true}
+$('save-pack').onclick=async()=>{if(!course||saving||!validate())return;saving=true;$('save-pack').disabled=true;try{meta.title=title();id=id||course.uid();for(const [cat,items] of Object.entries(state.sections))for(const item of items)if(nonempty(item)&&!item.activityRef&&course.packActivityKey)item.activityRef=course.packActivityKey(cat,item);const payload={id,title:meta.title,cycle:Number(meta.cycle)||course.work.config.initialCycle||4,pack:course.clone(state)};await course.mutate(c=>{let i=c.packs.findIndex(p=>p.id===id);if(i<0)c.packs.push(payload);else c.packs[i]={...c.packs[i],...payload}});dirty=false;setMode(false);setStatus('Saved.');}catch(err){console.error(err);setStatus('Could not save this pack. Keep the page open and save an HTML backup.')}finally{saving=false;$('save-pack').disabled=false}};
+function serialise(x){return JSON.stringify(x).replace(/</g,'\\u003c')}
+$('save-html').onclick=()=>{if(!validate())return;const copy=document.documentElement.cloneNode(true);copy.querySelectorAll('[data-course-added]').forEach(x=>x.remove());copy.querySelector('#pack-data').textContent=serialise(state);const snapshot=roadmapData();copy.querySelector('#pack-meta').textContent=serialise({title:title(),cycle:meta.cycle,roadmapSnapshot:snapshot});for(const key of ['materials','pack-jump','roadmap-table','material-category','cycle'])copy.querySelector('#'+key).replaceChildren();copy.querySelector('#roadmap').hidden=true;copy.querySelector('#back-to-packs').hidden=true;copy.querySelector('#status').textContent='';copy.querySelector('#material-dialog').removeAttribute('open');const blob=new Blob(['<!doctype html>\n',copy.outerHTML],{type:'text/html;charset=utf-8'}),url=URL.createObjectURL(blob),a=E('a');a.href=url;a.download=title().replace(/[\\/:*?"<>|]+/g,'-')+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);if(!course)dirty=false;setStatus(course&&dirty?'HTML saved. Unsaved changes in the course pack.':'HTML saved.')};
+$('save-pdf').onclick=async()=>{if(pending)return;await Promise.all([...$('materials').querySelectorAll('img')].map(img=>img.decode?img.decode().catch(()=>{}):Promise.resolve()));window.print()};
 window.addEventListener('beforeunload',e=>{if(dirty||pending){e.preventDefault();e.returnValue=''}});
-</script><script data-course-added src="pack-connect.js"></script></body></html>
+(async()=>{if(window.GC?.data){course=window.GC;await course.ready;const want=q.get('id');const found=course.work.packs.find(p=>p.id===want);if(want&&!found){normalise();editing=false;render();setStatus('This pack was not found in this browser’s working course. Return to Learning Packs.');$('edit-pack').hidden=true;return}if(found){id=found.id;state=course.clone(found.pack);meta={title:found.title,cycle:found.cycle};editing=q.get('mode')==='edit'}else{state.level=course.work.config.band;state.number=Math.max(0,...course.work.packs.map(p=>Number(p.pack.number)||0))+1;const requested=Number(q.get('cycle')),cycle=Number.isInteger(requested)&&requested>=1&&requested<=9?requested:course.work.config.initialCycle||4;const road=course.work.mosaic?.terms?.[Math.floor((cycle-1)/3)]?.packs?.[(cycle-1)%3];meta={title:requested&&road?road+' — '+course.work.config.course:'Learning Pack '+String(state.number).padStart(2,'0'),cycle};editing=true}}else{normalise();if(!state.level&&['B2','C1'].includes(q.get('level')))state.level=q.get('level');if(q.has('number')&&!meta.title)state.number=stableNumber(q.get('number'));editing=!meta.title&&!count()}normalise();render()})();
+</script></body></html>

@@ -1,6 +1,6 @@
 window.GATEWAY_COURSE = {
   "schema": 1,
-  "revision": "c83c1695-13db-4387-9df2-1cffec810e21",
+  "revision": "be2c4cf7-2f18-4f39-b2d3-138dc85c87dc",
   "config": {
     "key": "glohima-2c1-2026-2027",
     "year": "2026–2027",
@@ -19,7 +19,7 @@ window.GATEWAY_COURSE = {
   },
   "packs": [
     {
-      "id": "a4170530-9f3d-4eb0-b14a-426e9305048b",
+      "id": "696b46d6-4aae-45cd-8068-a89da1ee2afa",
       "title": "January 2027 — 2C1 · Consolidation & exams",
       "cycle": 4,
       "pack": {

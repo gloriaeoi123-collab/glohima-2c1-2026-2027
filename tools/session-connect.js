@@ -41,33 +41,71 @@ async function saveSession(action){
 }
 controls.append(C.label('Group',group),C.label('Planning cycle',cycle));actions.append(saveButton,publishButton,unpublishButton);panel.append(controls,stateLine,actions,msg);showState();msg.textContent='Use either button and upload the downloaded course-data.js to GitHub.';
 $('directory').textContent='Teacher Workspace';$('session-tip').textContent='The file tools are optional. For normal session preparation, use the session controls above.';
-const detail=E('details');detail.open=!!selectedPack;detail.append(E('summary','Select materials from Monthly Teaching Packs'));
-const packSelect=C.select([['','Choose Monthly Teaching Pack'],...C.work.packs.map(p=>[p.id,p.title])],selectedPack);
+// A single shared picker opens from the chosen lesson section. Its source slot is
+// retained between imports; its destination is always the section just selected.
+const picker=E('dialog',null,'gateway-pack-picker');picker.dataset.courseAdded='';picker.setAttribute('aria-labelledby','gateway-picker-title');
+const pickerTitle=E('h2','');pickerTitle.id='gateway-picker-title';
+const packSelect=C.select([['','Choose Monthly Teaching Pack']], '');
 const slotSelect=C.select([['','Choose week and session'],...Array.from({length:8},(_,i)=>[String(i),'Week '+(Math.floor(i/2)+1)+' · Session '+(i%2+1)]),['unassigned','Unassigned materials (review)']],q.get('slot')||'');
-const choices=E('div',null,'choices');
+const fields=E('div',null,'picker-fields');fields.append(C.label('Monthly Teaching Pack',packSelect),C.label('Week and session',slotSelect));
+const choices=E('div',null,'picker-choices');
+const countLabel=E('p','', 'picker-count');countLabel.setAttribute('aria-live','polite');
+const pickerActions=E('div',null,'picker-actions');
+let targetKey=null,targetName='',sourcePackId=selectedPack||'',opening=false;
+const cancel=B('Cancel',()=>picker.close());
+const add=B('Add selected materials',addSelected,'primary');
+pickerActions.append(countLabel,cancel,add);picker.append(pickerTitle,fields,choices,pickerActions);document.body.append(picker);
 const itemSlot=i=>Number.isInteger(i?.slot)&&i.slot>=0&&i.slot<8?String(i.slot):'unassigned';
+const selectedItems=()=>[...choices.querySelectorAll('input:checked')];
+function updateSelection(){const n=selectedItems().length;add.disabled=!n;countLabel.textContent=n?n+' selected':'';}
 function makeChoices(){
- choices.replaceChildren();const pack=C.work.packs.find(p=>p.id===packSelect.value);
- slotSelect.disabled=!pack;
- if(!pack){choices.textContent='No pack selected.';return}
- const slot=slotSelect.value;if(!slot){choices.textContent='Choose the week and session to see its materials.';return}
- if(slot!=='unassigned'){
-  const n=Number(pack.cycle),t=Math.floor((n-1)/3),m=(n-1)%3,focus=C.work.mosaic?.terms?.[t]?.focus?.[m]?.[Number(slot)];
-  if(focus)choices.append(E('p','Mosaic plan: '+focus,'small'));
- }
+ choices.replaceChildren();const pack=C.work.packs.find(p=>p.id===packSelect.value);slotSelect.disabled=!pack;
+ if(!pack){choices.append(E('p',C.work.packs.length?'Choose a Monthly Teaching Pack.':'No Monthly Teaching Packs have been saved yet.','picker-empty'));updateSelection();return}
+ const slot=slotSelect.value;if(!slot){choices.append(E('p','Choose the week and session to see its materials.','picker-empty'));updateSelection();return}
  let total=0;
- const known=Object.keys(C.cats),keys=[...new Set([...known,...Object.keys(pack.pack.sections||{})])];
+ const keys=[...new Set([...Object.keys(C.cats),...Object.keys(pack.pack.sections||{})])];
  for(const k of keys){
-  const all=(pack.pack.sections[k]||[]).filter(e=>(e.title||e.text||e.url||e.data)&&itemSlot(e)===slot);
+  const all=(pack.pack.sections[k]||[]).filter(e=>e&&(e.title||e.name||e.text||e.url||e.data)&&itemSlot(e)===slot);
   if(!all.length)continue;
-  choices.append(E('strong',C.cats[k]||k));
-  for(const item of all){total++;const l=E('label',null,'item-choice'),ch=E('input');ch.type='checkbox';ch._item=item;ch._cat=k;const title=E('span',item.title||item.name||item.text?.slice(0,100)||item.url||'Untitled material');l.append(ch,title);choices.append(l)}
+  choices.append(E('h3',C.cats[k]||({language:'Language Development',skills:'Skills Development'}[k])||k,'picker-category'));
+  for(const item of all){total++;const l=E('label',null,'picker-item'),ch=E('input');ch.type='checkbox';ch._item=item;ch._cat=k;ch.onchange=updateSelection;l.append(ch,E('span',item.title||item.name||item.text?.slice(0,100)||item.url||'Untitled material'));choices.append(l)}
  }
- if(!total)choices.append(E('p',slot==='unassigned'?'No unassigned materials.':'No materials selected for this session yet. You can still build a session directly.','small'));
+ if(!total)choices.append(E('p',slot==='unassigned'?'No unassigned materials.':'No materials saved for this week and session.','picker-empty'));
+ updateSelection();
 }
-packSelect.onchange=()=>{slotSelect.value='';makeChoices()};slotSelect.onchange=makeChoices;
-const add=B('Add selected materials to session',()=>{let selected=[...choices.querySelectorAll('input:checked')];if(!selected.length){alert('Select at least one material.');return}let pack=C.work.packs.find(p=>p.id===packSelect.value);for(let c of selected){const i=c._item,cat=c._cat,k=C.sections[cat]||'lab',e=blankEntry();e.title=i.title||i.name||C.cats[cat];e.category=cat;e.activityRef=C.packActivityKey(cat,i);e.inventory=i.inventory||((cat==='vocabulary'||cat==='flashcard')&&i.type==='text'&&i.text?.length<=300?i.text:i.title)||'';if(i.type==='text')e.notes=i.text||'';else if(i.type==='link'){e.url=i.url||'';e.label=i.title||'Open resource'}else if(i.type==='image'&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(i.data||''))e.images.push(i.data);else if(i.data){const b=i.data.split(',')[1];if(b)e.attachments.push({name:i.name||'Attachment',data:'data:application/octet-stream;base64,'+b})}data.sections[k]=data.sections[k].filter(hasContent);data.sections[k].push(e);c.checked=false}cycle.value=String(pack.cycle);changed();render();msg.textContent=selected.length+' material(s) added. Review and adapt the session before saving.'},'primary');detail.append(C.label('Monthly Teaching Pack',packSelect),C.label('Week and session',slotSelect),choices,add);panel.append(detail);document.querySelector('.panel')?.prepend(panel);
-function applyGroup(){data.level=C.work.config.course+' · '+C.groups().find(g=>g.id===group.value).name;render()}group.onchange=applyGroup;if(!found||copyId)applyGroup();else render();makeChoices();
+packSelect.onchange=()=>{sourcePackId=packSelect.value;slotSelect.value='';makeChoices()};slotSelect.onchange=makeChoices;
+function makeEntry(i,cat){
+ const e=blankEntry();e.title=i.title||i.name||C.cats[cat]||'Material';e.category=cat;e.activityRef=C.packActivityKey(cat,i);e.inventory=i.inventory||((cat==='vocabulary'||cat==='flashcard')&&i.type==='text'&&i.text?.length<=300?i.text:i.title)||'';
+ if(i.type==='text')e.notes=i.text||'';else if(i.type==='link'){e.url=i.url||'';e.label=i.title||'Open resource'}else if(i.type==='image'&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(i.data||''))e.images.push(i.data);else if(i.data){const b=i.data.split(',')[1];if(b)e.attachments.push({name:i.name||'Attachment',data:'data:application/octet-stream;base64,'+b})}
+ return e;
+}
+function addSelected(){
+ const selected=selectedItems();if(!selected.length||!targetKey||!defs.some(([key])=>key===targetKey))return;
+ try{
+  const entries=selected.map(c=>makeEntry(c._item,c._cat));const destination=targetKey;
+  data.sections[destination]=[...(data.sections[destination]||[]).filter(hasContent),...entries];
+  picker.close();changed();render();note(entries.length+' material'+(entries.length===1?'':'s')+' added to '+targetName+'. Unsaved changes.');
+  document.querySelector('[data-pack-target="'+destination+'"]')?.focus();
+ }catch(error){console.error(error);alert('The selected materials could not be imported. Please try again.');}
+}
+async function openPicker(key,name){
+ if(opening||picker.open||!editing)return;opening=true;
+ try{
+  await C.refresh();if(!editing)return;
+  targetKey=key;targetName=name;pickerTitle.textContent='Add to '+name;add.textContent='Add to '+name;
+  const old=packSelect.value||sourcePackId;
+  const packs=C.work.packs||[];
+  packSelect.replaceChildren(...[['','Choose Monthly Teaching Pack'],...packs.map(p=>[p.id,p.title])].map(([value,label])=>{const o=E('option',label);o.value=value;return o}));
+  packSelect.value=packs.some(p=>p.id===old)?old:(!old?packs.find(p=>String(p.cycle)===cycle.value)?.id||'':'');
+  if(old&&old!==packSelect.value)slotSelect.value='';sourcePackId=packSelect.value;
+  makeChoices();picker.showModal();
+ }finally{opening=false;}
+}
+window.GatewayMaterialPicker={attach(content,key,name){
+ const row=E('div',null,'section-pack-import');row.dataset.courseAdded='';const b=B('Add from Monthly Teaching Pack',()=>openPicker(key,name));b.setAttribute('data-pack-target',key);b.setAttribute('aria-label','Add from Monthly Teaching Pack to '+name);row.append(b);content.append(row);
+}};
+document.querySelector('.panel')?.prepend(panel);
+function applyGroup(){data.level=C.work.config.course+' · '+C.groups().find(g=>g.id===group.value).name;render()}group.onchange=applyGroup;if(!found||copyId)applyGroup();else render();
 // New and duplicate actions must not overwrite previously registered records.
 for(const key of ['new','duplicate']){const original=$(key).onclick;$(key).onclick=()=>{const before=data;original();if(data!==before){id=null;history.replaceState(null,'','?group='+encodeURIComponent(group.value));showState();msg.textContent='New session — save or publish when ready.';applyGroup()}}}
 })();

@@ -1,6 +1,29 @@
 (async()=>{if(!window.GC?.data||studentOnly||new URLSearchParams(location.search).has('view'))return;await GC.ready;const C=GC,E=C.el,B=C.button,q=new URLSearchParams(location.search);let id=q.get('id'),copyId=q.get('copy'),found=C.work.sessions.find(s=>s.id===(id||copyId)),selectedPack=q.get('pack')||'';if(found){data=normalise(C.clone(found.lesson));editing=true;studentOnly=false;if(copyId){id=null;data.number='';data.date='';}}
-const panel=E('section',null,'course-connection');panel.dataset.courseAdded='';const group=C.select(C.groups().map(g=>[g.id,g.name]),found?.group||q.get('group')||C.groups()[0].id),cycle=C.select(C.cycleOpts(),String(found?.cycle||C.work.packs.find(p=>p.id===selectedPack)?.cycle||C.work.config.initialCycle||1)),msg=E('p',found&&!copyId?'Editing a saved session.':'Save a draft before publishing.','small');const title=E('h2','Course connection');const controls=E('div',null,'connect-bar');controls.append(C.label('Group',group),C.label('Planning cycle',cycle),B('Save to course',async()=>{if(!data.date||!data.number){alert('Enter the session date and number.');return}if(!group.value){alert('Choose a group.');return}const lesson=snapshot();if(!Object.values(lesson.sections).some(a=>a.length)){alert('Add at least one classroom item.');return}lesson.mode='edit';for(const x of C.entryList({lesson}))if(!x.entry.activityRef)x.entry.activityRef=C.activityKey(x.cat,x.entry);id=id||C.uid();const old=C.work.sessions.find(s=>s.id===id);if(old&&old.group!==group.value){alert('Duplicate this session to adapt it for another group.');return}if(old?.taught&&!confirm('Editing a confirmed session will require reconfirmation. The Coverage Tracker will retain the prior confirmed record. Continue?'))return;
-const payload={...(old||{}),id,group:group.value,cycle:Number(cycle.value),status:old?.status||'draft',taught:false,taughtKeys:[],lesson};await C.mutate(x=>{let i=x.sessions.findIndex(s=>s.id===id);if(i<0)x.sessions.push(payload);else x.sessions[i]=payload});dirty=false;msg.textContent='Saved to working course as '+payload.status+'. Publication remains under your control in the Workspace.';history.replaceState(null,'','?id='+encodeURIComponent(id));},'primary'),C.link('Teacher Workspace','../workspace.html'));
+const panel=E('section',null,'course-connection');panel.dataset.courseAdded='';const group=C.select(C.groups().map(g=>[g.id,g.name]),found?.group||q.get('group')||C.groups()[0].id),cycle=C.select(C.cycleOpts(),String(found?.cycle||C.work.packs.find(p=>p.id===selectedPack)?.cycle||C.work.config.initialCycle||1)),msg=E('p',found&&!copyId?'Editing a saved session.':'Save and download your course data in one step. Upload the downloaded file to GitHub when ready.','small');const title=E('h2','Course connection');const controls=E('div',null,'connect-bar');
+const saveButton=B('Save & Export Course Data',async()=>{
+ if(saveButton.disabled)return;
+ if(!data.date||!data.number){alert('Enter the session date and number.');return}
+ if(!group.value){alert('Choose a group.');return}
+ const lesson=snapshot();if(!Object.values(lesson.sections).some(a=>a.length)){alert('Add at least one classroom item.');return}
+ lesson.mode='edit';for(const x of C.entryList({lesson}))if(!x.entry.activityRef)x.entry.activityRef=C.activityKey(x.cat,x.entry);
+ const selectedGroup=group.value,selectedCycle=Number(cycle.value);
+ saveButton.disabled=true;saveButton.textContent='Saving & exporting…';let saved=false;
+ try{
+  await C.refresh();
+  id=id||C.uid();const old=C.work.sessions.find(s=>s.id===id);
+  if(old&&old.group!==selectedGroup){alert('Duplicate this session to adapt it for another group.');return}
+  if(old?.taught&&!confirm('Editing a confirmed session will require reconfirmation. The Coverage Tracker will retain the prior confirmed record. Continue?'))return;
+  const payload={...(old||{}),id,group:selectedGroup,cycle:selectedCycle,status:old?.status||'draft',taught:false,taughtKeys:[],lesson};
+  const savedCourse=await C.mutate(x=>{let i=x.sessions.findIndex(s=>s.id===id);if(i<0)x.sessions.push(payload);else x.sessions[i]=payload});
+  saved=true;dirty=false;history.replaceState(null,'','?id='+encodeURIComponent(id));
+  await C.exportCourse(savedCourse);
+  msg.textContent='Session saved as '+payload.status+'. Course data download started. Upload course-data.js to GitHub when ready. Publication remains under your control in the Workspace.';
+ }catch(error){
+  console.error(error);msg.textContent=saved?'Session saved, but the download could not start. Click Save & Export Course Data again, or export from the Teacher Workspace.':'The session could not be saved. Your current editor content remains open. Please try again.';
+ }finally{saveButton.disabled=false;saveButton.textContent='Save & Export Course Data'}
+},'primary');
+controls.append(C.label('Group',group),C.label('Planning cycle',cycle),saveButton,C.link('Teacher Workspace','../workspace.html'));
+
 panel.append(title,E('p','Choose activities from a Monthly Teaching Pack or create a session directly. Imported activities are independent copies.'),controls,msg);
 const detail=E('details');detail.open=true;detail.append(E('summary','Select materials from Monthly Teaching Packs'));
 const packSelect=C.select([['','Choose Monthly Teaching Pack'],...C.work.packs.map(p=>[p.id,p.title])],selectedPack);

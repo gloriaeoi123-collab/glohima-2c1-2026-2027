@@ -76,7 +76,8 @@ function makeChoices(){
 packSelect.onchange=()=>{sourcePackId=packSelect.value;slotSelect.value='';makeChoices()};slotSelect.onchange=makeChoices;
 function makeEntry(i,cat){
  const e=blankEntry();e.title=i.title||i.name||C.cats[cat]||'Material';e.category=cat;e.activityRef=C.packActivityKey(cat,i);e.inventory=i.inventory||((cat==='vocabulary'||cat==='flashcard')&&i.type==='text'&&i.text?.length<=300?i.text:i.title)||'';
- if(i.type==='text')e.notes=i.text||'';else if(i.type==='link'){e.url=i.url||'';e.label=i.title||'Open resource'}else if(i.type==='image'&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(i.data||''))e.images.push(i.data);else if(i.data){const b=i.data.split(',')[1];if(b)e.attachments.push({name:i.name||'Attachment',data:'data:application/octet-stream;base64,'+b})}
+ if(i.type==='activity'){e.notes=i.text||'';e.url=i.url||'';e.label=i.label||'';e.images=C.clone(i.images||[]);e.attachments=C.clone(i.attachments||[]);e.slides=i.slides||'';e.inventory=i.inventory||'';}
+ else if(i.type==='text')e.notes=i.text||'';else if(i.type==='link'){e.url=i.url||'';e.label=i.title||'Open resource'}else if(i.type==='image'&&/^data:image\/(png|jpeg|gif|webp);base64,/.test(i.data||''))e.images.push(i.data);else if(i.data){const b=i.data.split(',')[1];if(b)e.attachments.push({name:i.name||'Attachment',data:'data:application/octet-stream;base64,'+b})}
  return e;
 }
 function addSelected(){
@@ -101,7 +102,98 @@ async function openPicker(key,name){
   makeChoices();picker.showModal();
  }finally{opening=false;}
 }
-window.GatewayMaterialPicker={attach(content,key,name){
+// Reverse copy: keep one complete classroom item in the bank, independent of this
+// session. Never copy teacher-only notes or group-specific homework status.
+const bank=E('dialog',null,'gateway-pack-picker');bank.dataset.courseAdded='';bank.setAttribute('aria-labelledby','gateway-bank-title');
+const bankTitle=E('h2','Add to Monthly Teaching Pack');bankTitle.id='gateway-bank-title';
+const bankSummary=E('p','','picker-empty'),bankStatus=E('p','','picker-empty');bankStatus.setAttribute('role','status');
+const bankPack=C.select([['','Choose Monthly Teaching Pack']],'');
+const bankSlot=C.select([['','Choose week and session'],...Array.from({length:8},(_,i)=>[String(i),'Week '+(Math.floor(i/2)+1)+' · Session '+(i%2+1)])],'');
+const bankFields=E('div',null,'picker-fields');bankFields.append(C.label('Monthly Teaching Pack',bankPack),C.label('Week and session',bankSlot));
+const bankCat=E('p','','picker-count');
+const bankActions=E('div',null,'picker-actions'),bankCancel=B('Cancel',()=>bank.close()),bankAdd=B('Add to pack',copyToPack,'primary');
+bankActions.append(bankCancel,bankAdd);bank.append(bankTitle,bankSummary,bankFields,bankCat,bankStatus,bankActions);document.body.append(bank);
+let bankEntry=null,bankKey='',bankTrigger=null,bankPending=false,lastBankPack='',lastBankSlot='';
+const monthNames=['October','November','December','January','February','March','April','May','June'];
+const slotName=v=>'Week '+(Math.floor(Number(v)/2)+1)+' · Session '+(Number(v)%2+1);
+const monthLabel=n=>{const title=C.work.mosaic?.terms?.[Math.floor((n-1)/3)]?.packs?.[(n-1)%3];return title&&!/^Pack \d+$/i.test(title)?title:monthNames[n-1]};
+const newPackTitle=n=>monthLabel(n)+' — '+C.work.config.course;
+const materialTitle=e=>e.title.trim()||e.notes.trim().split('\n')[0].slice(0,75)||e.url||e.attachments[0]?.name||'Classroom material';
+function bankValid(){return !!bankEntry&&!!bankPack.value&&/^[0-7]$/.test(bankSlot.value);}
+function bankState(){bankAdd.disabled=bankPending||!bankValid();bankCancel.disabled=bankPending;bankPack.disabled=bankSlot.disabled=bankPending;}
+bankPack.onchange=()=>{bankStatus.textContent='';bankState()};
+bankSlot.onchange=()=>{bankStatus.textContent='';bankState()};
+bank.addEventListener('cancel',e=>{if(bankPending)e.preventDefault()});
+bank.addEventListener('close',()=>{bankEntry=null;bankTrigger?.focus();bankTrigger=null;});
+function fillBankPacks(){
+ const packs=C.work.packs,items=[['','Choose Monthly Teaching Pack']];
+ for(let n=1;n<=9;n++){
+  const matches=packs.filter(p=>Number(p.cycle)===n);
+  if(matches.length)for(const p of matches)items.push([p.id,p.title]);
+  else items.push(['new:'+n,'Create '+newPackTitle(n)]);
+ }
+ bankPack.replaceChildren(...items.map(([v,t])=>{const o=E('option',t);o.value=v;return o}));
+ const preferred=lastBankPack||selectedPack||packs.find(p=>String(p.cycle)===cycle.value)?.id||'new:'+cycle.value;
+ bankPack.value=items.some(([v])=>v===preferred)?preferred:'';
+}
+async function openBank(entry,key,trigger){
+ if(busy||opening||bank.open||picker.open||!editing)return;
+ if(!visibleContent(entry)){note('Add some classroom content before copying this item.');return}
+ opening=true;
+ try{
+  await C.refresh();if(!editing)return;
+  bankEntry=entry;bankKey=key;bankTrigger=trigger;
+  bankSummary.textContent=materialTitle(entry);
+  bankCat.textContent='Area: '+(C.cats[entry.category||C.defaultCat[key]]||entry.category||key);
+  fillBankPacks();bankSlot.value=lastBankSlot||(/^[0-7]$/.test(q.get('slot')||'')?q.get('slot'):'');
+  bankStatus.textContent='Teacher notes and homework status are not copied.';bankState();bank.showModal();
+ }catch(error){console.error(error);note('Could not open the Monthly Teaching Pack. Please try again.');}finally{opening=false;}
+}
+// Compare full visible content, not just the reference: an edited variant may
+// legitimately be kept alongside the original. No duplicate within the same slot.
+function bankSignature(e){return JSON.stringify([e.title,e.notes,e.url,e.label,e.images,e.attachments,e.slides]);}
+function buildBankItem(e,cat,slot){
+ return {type:'activity',title:materialTitle(e),text:e.notes,url:e.url,label:e.label,images:C.clone(e.images),attachments:C.clone(e.attachments),slides:e.slides,inventory:e.inventory||'',activityRef:C.activityKey(cat,e),slot};
+}
+async function copyToPack(){
+ if(bankPending||busy||!bankValid())return;
+ const entry=bankEntry,cat=entry.category||C.defaultCat[bankKey],slot=Number(bankSlot.value),destination=bankPack.value;
+ if(!visibleContent(entry)){bankStatus.textContent='Add some classroom content before copying.';return}
+ const item=buildBankItem(entry,cat,slot);
+ bankPending=busy=true;bankState();showState();bankStatus.textContent='Saving material…';
+ let savedPackId='',savedTitle='',duplicate=false,linkedRef=item.activityRef;
+ try{
+  await C.mutate(c=>{
+   let pack=c.packs.find(p=>p.id===destination);
+   if(destination.startsWith('new:')){
+    const n=Number(destination.slice(4));if(!Number.isInteger(n)||n<1||n>9)throw Error('Invalid month.');
+    // Another tab may already have created a pack for this cycle.
+    const existing=c.packs.filter(p=>Number(p.cycle)===n);
+    if(existing.length)throw Error('A pack for this month now exists. Reopen the chooser to select it.');
+    pack={id:C.uid(),title:newPackTitle(n),cycle:n,pack:{level:c.config.band,number:Math.max(0,...c.packs.map(p=>Number(p.pack.number)||0))+1,sections:{}}};c.packs.push(pack);
+   }
+   if(!pack)throw Error('The selected pack no longer exists. Reopen the chooser.');
+   const list=pack.pack.sections[cat]||(pack.pack.sections[cat]=[]);
+   const signature=bankSignature(makeEntry(item,cat));
+   const existing=list.find(i=>i&&itemSlot(i)===String(slot)&&bankSignature(makeEntry(i,cat))===signature);
+   duplicate=!!existing;if(duplicate)linkedRef=C.packActivityKey(cat,existing);else list.push(item);
+   savedPackId=pack.id;savedTitle=pack.title;
+  });
+  // Keep the session linked to the reusable activity, but do not save or
+  // publish the session itself, change its date, or relocate the original item.
+  if(!entry.activityRef){entry.activityRef=linkedRef;changed();}
+  lastBankPack=savedPackId;lastBankSlot=String(slot);bank.close();
+  msg.textContent=(duplicate?'Already in ':'Added to ')+savedTitle+' · '+slotName(slot)+'. '+(C.memoryOnly?'Browser storage unavailable. Download course-data.js before leaving this page.':'Save or publish your session to download the updated course-data.js, or export from the Teacher Workspace.');
+  note((duplicate?'Already in ':'Copied to ')+savedTitle+' · '+slotName(slot)+(duplicate?'. No duplicate added.':'. Your session is unchanged.'));
+ }catch(error){console.error(error);bankStatus.textContent=error.message||'Could not copy the material. Please try again.';}
+ finally{bankPending=busy=false;bankState();showState();}
+}
+window.GatewayMaterialPicker={attachExport(actions,entry,key,block){
+ const b=B('Add to Monthly Teaching Pack',()=>openBank(entry,key,b),'minor');b.dataset.courseAdded='';b.disabled=!visibleContent(entry);
+ // Update without rerendering while the teacher is typing.
+ block.addEventListener('input',()=>{b.disabled=!visibleContent(entry)});
+ actions.append(b);
+},attach(content,key,name){
  const row=E('div',null,'section-pack-import');row.dataset.courseAdded='';const b=B('Add from Monthly Teaching Pack',()=>openPicker(key,name));b.setAttribute('data-pack-target',key);b.setAttribute('aria-label','Add from Monthly Teaching Pack to '+name);row.append(b);content.append(row);
 }};
 document.querySelector('.panel')?.prepend(panel);
